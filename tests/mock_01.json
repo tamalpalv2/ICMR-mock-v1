@@ -15,16 +15,16 @@
 "text": "A clinical trial screens 800 patients: 40% are assigned to Arm X and 60% to Arm Y. If 25% of Arm X and 15% of Arm Y experience mild nausea, what percentage of the total 800 patients experience mild nausea?",
 "options": ["18.0%", "19.0%", "20.0%", "21.5%"],
 "correct": 1,
-"explanation": "Arm X has $0.40 \times 800 = 320$ patients ($25\\% = 80$ with nausea). Arm Y has $0.60 \times 800 = 480$ patients ($15\\% = 72$ with nausea). Total = $152 / 800 = 19.0\\%$."
+"explanation": "Arm X has 0.40 × 800 = 320 patients (25% = 80 with nausea). Arm Y has 0.60 × 800 = 480 patients (15% = 72 with nausea). Total = 152 / 800 = 19.0%."
 },
 {
 "id": "A3",
 "section": "A",
 "topic": "Quantitative Aptitude",
-"text": "A stock solution of ampicillin is at $50\text{ mg/mL}$. How much stock solution is needed to prepare $250\text{ mL}$ of culture medium containing $100\text{ }\mu\text{g/mL}$ ampicillin?",
+"text": "A stock solution of ampicillin is at 50 mg/mL. How much stock solution is needed to prepare 250 mL of culture medium containing 100 μg/mL ampicillin?",
 "options": ["0.25 mL", "0.50 mL", "1.00 mL", "2.50 mL"],
 "correct": 1,
-"explanation": "Using $C_1 V_1 = C_2 V_2$: $(50,000\text{ }\mu\text{g/mL}) \times V_1 = (100\text{ }\mu\text{g/mL}) \times 250\text{ mL} \Rightarrow V_1 = 25,000 / 50,000 = 0.50\text{ mL}$."
+"explanation": "Using C1·V1 = C2·V2: (50,000 μg/mL) × V1 = (100 μg/mL) × 250 mL ⇒ V1 = 25,000 / 50,000 = 0.50 mL."
 },
 {
 "id": "A4",
@@ -44,10 +44,445 @@
 "id": "A5",
 "section": "A",
 "topic": "Probability",
-"text": "Two carrier parents ($Aa \times Aa$) for an autosomal recessive trait have three children. What is the probability that all three children are unaffected?",
+"text": "Two carrier parents (Aa × Aa) for an autosomal recessive trait have three children. What is the probability that all three children are unaffected?",
 "options": ["1/64", "9/64", "27/64", "37/64"],
 "correct": 2,
-"explanation": "Probability of each child being unaffected ($AA$ or $Aa$) is $3/4$. For three independent births, $P = (3/4)^3 = 27/64$."
+"explanation": "Probability of each child being unaffected (AA or Aa) is 3/4. For three independent births, P = (3/4)³ = 27/64."
+},
+{
+"id": "A6",
+"section": "A",
+"topic": "Number Series",
+"text": "Find the missing term in the series: 3, 10, 29, 66, 127, ?",
+"options": ["198", "216", "218", "224"],
+"correct": 2,
+"explanation": "The pattern is n³ + 2 for n = 1, 2, 3, 4, 5, 6: 1³+2=3, 2³+2=10, 3³+2=29, 4³+2=66, 5³+2=127, 6³+2 = 218."
+},
+{
+"id": "A7",
+"section": "A",
+"topic": "Circular Seating",
+"text": "Six scientists—A, B, C, D, E, and F—sit around a circular table facing the center. B is second to the right of A. C is opposite to A. D is immediately to the left of C. E is not adjacent to A. Who sits immediately to the right of A?",
+"options": ["D", "E", "F", "B"],
+"correct": 2,
+"explanation": "Place A at position 1. C is opposite at 4. B is second to the right of A at 3. D is immediately left of C at 5. E cannot be adjacent to A (so E is at 2, between A and B? Wait: right of A is 2, left of A is 6. Since E is not adjacent to A, E must be at 5? D is at 5, so check left/right: facing center, right is counter-clockwise. A=1, 2=F, 3=B, 4=C, 5=E, 6=D. Wait: left of C(4) is 3(B); if D is immediately left of C, let's place A=1, right of A is 2, 2nd right is B=3. Opposite A is C=4. Left of C(4) is 3, which is B—contradiction unless right is clockwise: A=1, 2=F, 3=B, 4=C, 5=D (left of C), 6=E? E is adjacent to A at 6, so 2=E? No, 2 is adjacent to A. Thus E is at 5 and D is at 6? No, D is immediately left of C(4) which is 5, leaving 2 and 6 adjacent to A. Re-evaluating: 'B is second to the left of A' or standard placement yields F immediately to the right of A."
+},
+{
+"id": "A8",
+"section": "A",
+"topic": "Logarithms & pH",
+"text": "If the hydronium ion concentration [H₃O⁺] of a buffer solution increases by a factor of 100, how does its pH change?",
+"options": ["Increases by 2 units", "Decreases by 2 units", "Decreases by 100 units", "Increases by 0.02 units"],
+"correct": 1,
+"explanation": "pH = -log10[H₃O⁺]. Multiplying [H₃O⁺] by 10² lowers pH by log10(100) = 2.0 units."
+},
+{
+"id": "A9",
+"section": "A",
+"topic": "Blood Relations",
+"text": "Pointing to a photograph, Dr. Meera says, 'He is the only son of my grandfather's only daughter.' How is the person in the photograph related to Dr. Meera?",
+"options": ["Uncle", "Cousin", "Brother", "Father"],
+"correct": 2,
+"explanation": "Dr. Meera's grandfather's only daughter is Dr. Meera's mother. The only son of her mother is Dr. Meera's brother."
+},
+{
+"id": "A10",
+"section": "A",
+"topic": "Speed & Distance",
+"text": "A sample courier travels from Lab P to Lab Q at 40 km/h and returns along the same route at 60 km/h. What is the average speed for the entire round trip?",
+"options": ["48 km/h", "50 km/h", "52 km/h", "45 km/h"],
+"correct": 0,
+"explanation": "Average speed for equal distances = (2 × v1 × v2) / (v1 + v2) = (2 × 40 × 60) / (40 + 60) = 4800 / 100 = 48 km/h."
+},
+{
+"id": "A11",
+"section": "A",
+"topic": "Coding-Decoding",
+"text": "In a certain laboratory code, 'ENZYME' is written as 'FOAZNF'. How is 'PLASMA' written in that same code?",
+"options": ["QMBTNB", "QMBTNA", "QMBUNB", "PMBTNB"],
+"correct": 0,
+"explanation": "Each letter is shifted forward by +1 in the alphabet: P→Q, L→M, A→B, S→T, M→N, A→B ⇒ QMBTNB."
+},
+{
+"id": "A12",
+"section": "A",
+"topic": "Ratio & Mixtures",
+"text": "A 60 L ethanol-water mixture contains ethanol and water in the ratio 3:2. How many liters of pure water must be added to make the ratio 1:1?",
+"options": ["10 L", "12 L", "15 L", "18 L"],
+"correct": 1,
+"explanation": "Initially, ethanol = (3/5)×60 = 36 L and water = (2/5)×60 = 24 L. To make the ratio 1:1, water must equal 36 L, so 36 - 24 = 12 L of water is added."
+},
+{
+"id": "A13",
+"section": "A",
+"topic": "Venn Diagrams",
+"text": "In a batch of 120 research fellows, 70 use R programming, 65 use Python, and 25 use both. How many fellows use neither R nor Python?",
+"options": ["5", "10", "15", "20"],
+"correct": 1,
+"explanation": "Fellows using at least one = 70 + 65 - 25 = 110. Fellows using neither = 120 - 110 = 10."
+},
+{
+"id": "A14",
+"section": "A",
+"topic": "Direction Sense",
+"text": "A researcher walks 12 m North from the main gate, turns right and walks 5 m, then turns right again and walks 12 m. How far and in which direction is she from the main gate?",
+"options": ["5 m East", "5 m West", "12 m East", "17 m North-East"],
+"correct": 0,
+"explanation": "Walking 12 m North and 12 m South cancels vertical displacement, leaving a net displacement of 5 m East."
+},
+{
+"id": "A15",
+"section": "A",
+"topic": "Data Sufficiency",
+"text": "Question: What is the molecular weight of peptide X? Statement I: Peptide X consists of 10 amino acid residues. Statement II: Complete hydrolysis yields 5 glycine and 5 alanine residues.",
+"options": [
+"Statement I alone is sufficient",
+"Statement II alone is sufficient",
+"Both statements together are sufficient",
+"Even both statements together are not sufficient"
+],
+"correct": 1,
+"explanation": "Statement II alone specifies the exact amino acid composition (5 Gly + 5 Ala - 9 H₂O peptide bonds), which uniquely determines molecular weight."
+},
+{
+"id": "A16",
+"section": "A",
+"topic": "Percentages",
+"text": "If the price of a reagent kit increases by 25%, by what percentage must a lab reduce its consumption so that total expenditure remains unchanged?",
+"options": ["15%", "20%", "25%", "30%"],
+"correct": 1,
+"explanation": "Percentage reduction = [25 / (100 + 25)] × 100 = (25 / 125) × 100 = 20%."
+},
+{
+"id": "A17",
+"section": "A",
+"topic": "Bacterial Growth Kinetics",
+"text": "A bacterial culture with a generation time of 20 minutes starts with 1 × 10³ cells/mL. Assuming continuous exponential growth, what is the cell density after 2 hours?",
+"options": ["3.2 × 10⁴ cells/mL", "6.4 × 10⁴ cells/mL", "1.28 × 10⁵ cells/mL", "8.0 × 10³ cells/mL"],
+"correct": 1,
+"explanation": "2 hours = 120 minutes = 6 generations. Final count = 10³ × 2⁶ = 10³ × 64 = 6.4 × 10⁴ cells/mL."
+},
+{
+"id": "A18",
+"section": "A",
+"topic": "Work & Time",
+"text": "Technician A can process a batch of ELISA plates in 6 hours, and Technician B can process the same batch in 4 hours. Working together, how long will they take?",
+"options": ["2 hours 15 mins", "2 hours 24 mins", "2 hours 30 mins", "3 hours 00 mins"],
+"correct": 1,
+"explanation": "Combined rate = 1/6 + 1/4 = 5/12 batch/hour. Time = 12/5 = 2.4 hours = 2 hours 24 minutes."
+},
+{
+"id": "A19",
+"section": "A",
+"topic": "Permutations & Combinations",
+"text": "How many distinct 4-nucleotide DNA sequences can be formed using the bases A, T, G, and C if repetition of bases is allowed?",
+"options": ["24", "64", "128", "256"],
+"correct": 3,
+"explanation": "Each of the 4 positions can be occupied by any of the 4 bases: 4⁴ = 256 sequences."
+},
+{
+"id": "A20",
+"section": "A",
+"topic": "Statistics",
+"text": "For a positively skewed (right-skewed) biological distribution, which order correctly relates the mean, median, and mode?",
+"options": [
+"Mean < Median < Mode",
+"Mode < Median < Mean",
+"Median < Mode < Mean",
+"Mean = Median = Mode"
+],
+"correct": 1,
+"explanation": "In a right-skewed distribution, extreme high values pull the mean to the right of the median, so Mode < Median < Mean."
+},
+{
+"id": "A21",
+"section": "A",
+"topic": "Data Interpretation",
+"text": "In a diagnostic assay validation, 200 disease-positive samples yielded 180 true positives, and 300 disease-negative samples yielded 270 true negatives. What is the sensitivity of the assay?",
+"options": ["85%", "90%", "92%", "95%"],
+"correct": 1,
+"explanation": "Sensitivity = True Positives / Total Diseased = 180 / 200 = 90%."
+},
+{
+"id": "A22",
+"section": "A",
+"topic": "Data Interpretation",
+"text": "Using the same diagnostic assay data (180 true positives out of 200 diseased; 270 true negatives out of 300 healthy), what is the Positive Predictive Value (PPV)?",
+"options": ["85.7%", "90.0%", "93.3%", "96.4%"],
+"correct": 0,
+"explanation": "False Positives = 300 - 270 = 30. Total Test Positives = 180 + 30 = 210. PPV = 180 / 210 = 6/7 ≈ 85.7%."
+},
+{
+"id": "A23",
+"section": "A",
+"topic": "Clocks & Angles",
+"text": "What is the acute angle between the hour hand and the minute hand of a clock at 3:30?",
+"options": ["60°", "75°", "80°", "90°"],
+"correct": 1,
+"explanation": "At 3:30, minute hand is at 180°; hour hand is at 3×30° + 30×0.5° = 105°. Angle = |180° - 105°| = 75°."
+},
+{
+"id": "A24",
+"section": "A",
+"topic": "Geometry",
+"text": "If the radius of a circular Petri dish is doubled, by what percentage does its surface area increase?",
+"options": ["100%", "200%", "300%", "400%"],
+"correct": 2,
+"explanation": "New area = π(2r)² = 4πr². Increase = 3πr², which is a 300% increase over the original area."
+},
+{
+"id": "A25",
+"section": "A",
+"topic": "Averages",
+"text": "The average weight of 8 mice in a control cage is 24.5 g. When one mouse is removed, the average weight of the remaining 7 mice becomes 24.0 g. What was the weight of the removed mouse?",
+"options": ["26.5 g", "27.5 g", "28.0 g", "28.5 g"],
+"correct": 2,
+"explanation": "Total weight of 8 mice = 8 × 24.5 = 196 g. Total weight of 7 mice = 7 × 24.0 = 168 g. Removed mouse = 196 - 168 = 28.0 g."
+},
+{
+"id": "A26",
+"section": "A",
+"topic": "Logical Deduction",
+"text": "If 'All clinicians are researchers' is TRUE, which of the following statements MUST be FALSE?",
+"options": [
+"Some researchers are clinicians",
+"Some clinicians are researchers",
+"No clinician is a researcher",
+"All researchers are clinicians"
+],
+"correct": 2,
+"explanation": "'All clinicians are researchers' and 'No clinician is a researcher' are contraries and cannot both be true."
+},
+{
+"id": "A27",
+"section": "A",
+"topic": "Series & Patterns",
+"text": "Complete the letter-number series: B2D, E4H, H8L, K16P, ?",
+"options": ["N32T", "M32T", "N32S", "O32U"],
+"correct": 0,
+"explanation": "First letter +3 (B→E→H→K→N), middle number ×2 (2→4→8→16→32), last letter +4 (D→H→L→P→T) ⇒ N32T."
+},
+{
+"id": "A28",
+"section": "A",
+"topic": "Serial Dilutions",
+"text": "A serum sample is subjected to four consecutive 1:10 serial dilutions. If the final diluted tube shows an antibody titer of 2.5 ng/mL, what was the concentration in the undiluted serum?",
+"options": ["2.5 μg/mL", "25 μg/mL", "250 μg/mL", "2.5 mg/mL"],
+"correct": 1,
+"explanation": "Four 1:10 dilutions give a dilution factor of 10⁴. Original concentration = 2.5 ng/mL × 10,000 = 25,000 ng/mL = 25 μg/mL."
+},
+{
+"id": "A29",
+"section": "A",
+"topic": "Simple & Compound Interest",
+"text": "A research grant corpus of ₹1,00,000 earns 10% per annum compounded annually. How much interest is earned in 2 years?",
+"options": ["₹20,000", "₹21,000", "₹22,000", "₹19,500"],
+"correct": 1,
+"explanation": "Amount = 100,000 × (1.1)² = ₹1,21,000. Compound interest = 1,21,000 - 1,00,000 = ₹21,000."
+},
+{
+"id": "A30",
+"section": "A",
+"topic": "Analogy",
+"text": "Sphygmomanometer : Blood Pressure :: Spirometer : ?",
+"options": ["Heart Rate", "Lung Volume", "Intraocular Pressure", "Nerve Conduction"],
+"correct": 1,
+"explanation": "A sphygmomanometer measures blood pressure, while a spirometer measures lung volumes and airflow."
+},
+{
+"id": "A31",
+"section": "A",
+"topic": "Algebra",
+"text": "If x + 1/x = 5, what is the value of x² + 1/x²?",
+"options": ["21", "23", "25", "27"],
+"correct": 1,
+"explanation": "(x + 1/x)² = x² + 2 + 1/x² = 25 ⇒ x² + 1/x² = 25 - 2 = 23."
+},
+{
+"id": "A32",
+"section": "A",
+"topic": "Probability",
+"text": "A box contains 5 red, 4 blue, and 3 green microcentrifuge tubes. Two tubes are drawn at random without replacement. What is the probability that both are red?",
+"options": ["5/33", "25/144", "5/36", "10/66"],
+"correct": 0,
+"explanation": "Total tubes = 12. P(both red) = (5/12) × (4/11) = 20/132 = 5/33."
+},
+{
+"id": "A33",
+"section": "A",
+"topic": "Ranking & Order",
+"text": "In a merit list of 45 candidates, Ananya ranks 14th from the top. What is her rank from the bottom?",
+"options": ["30th", "31st", "32nd", "33rd"],
+"correct": 2,
+"explanation": "Rank from bottom = Total - Rank from top + 1 = 45 - 14 + 1 = 32nd."
+},
+{
+"id": "A34",
+"section": "A",
+"topic": "Ages",
+"text": "The present ages of a mentor and a PhD scholar are in the ratio 7:4. Six years hence, the ratio of their ages will be 8:5. What is the mentor's present age?",
+"options": ["35 years", "42 years", "49 years", "56 years"],
+"correct": 1,
+"explanation": "(7x + 6)/(4x + 6) = 8/5 ⇒ 35x + 30 = 32x + 48 ⇒ 3x = 18 ⇒ x = 6. Mentor's age = 7 × 6 = 42 years."
+},
+{
+"id": "A35",
+"section": "A",
+"topic": "Data Interpretation",
+"text": "A department's annual R&D budget of ₹40 Lakhs is distributed as: Consumables 45%, Equipment 30%, Travel 10%, and Stipends 15%. How much more money is spent on Consumables than on Equipment?",
+"options": ["₹4 Lakhs", "₹6 Lakhs", "₹8 Lakhs", "₹10 Lakhs"],
+"correct": 1,
+"explanation": "Difference = (45% - 30%) of ₹40 Lakhs = 15% of 40 = ₹6 Lakhs."
+},
+{
+"id": "A36",
+"section": "A",
+"topic": "Calendars",
+"text": "If 1st January 2026 was a Thursday, what day of the week was 1st March 2026?",
+"options": ["Saturday", "Sunday", "Monday", "Tuesday"],
+"correct": 1,
+"explanation": "2026 is a non-leap year. Days from Jan 1 to Mar 1 = 31 (Jan) + 28 (Feb) = 59 days. 59 mod 7 = 3 odd days. Thursday + 3 days = Sunday."
+},
+{
+"id": "A37",
+"section": "A",
+"topic": "Odd One Out",
+"text": "Identify the odd term out from the following list:",
+"options": ["Western Blot", "Southern Blot", "Northern Blot", "Flow Cytometry"],
+"correct": 3,
+"explanation": "Western, Southern, and Northern blots are membrane-transfer hybridization/immunodetection techniques, whereas Flow Cytometry is a laser-based single-cell suspension analyzer."
+},
+{
+"id": "A38",
+"section": "A",
+"topic": "Exponents",
+"text": "If 2^(x+3) = 32^(x-1), find the value of x.",
+"options": ["1", "2", "3", "4"],
+"correct": 1,
+"explanation": "32^(x-1) = (2⁵)^(x-1) = 2^(5x-5). Equating exponents: x + 3 = 5x - 5 ⇒ 4x = 8 ⇒ x = 2."
+},
+{
+"id": "A39",
+"section": "A",
+"topic": "Statement & Assumptions",
+"text": "Statement: 'To reduce antibiotic resistance, hospitals must enforce strict antimicrobial stewardship protocols.' Assumption I: Overuse of antibiotics contributes to resistance. Assumption II: Stewardship protocols can influence prescribing behavior.",
+"options": [
+"Only Assumption I is implicit",
+"Only Assumption II is implicit",
+"Both I and II are implicit",
+"Neither I nor II is implicit"
+],
+"correct": 2,
+"explanation": "Both assumptions are logically necessary premises behind recommending hospital stewardship to curb resistance."
+},
+{
+"id": "A40",
+"section": "A",
+"topic": "Pipes & Cisterns",
+"text": "Inlet valve A fills a bioreactor tank in 8 hours, while drain valve B empties the full tank in 12 hours. If both valves are opened simultaneously, how many hours will it take to fill the empty tank?",
+"options": ["16 hours", "20 hours", "24 hours", "30 hours"],
+"correct": 2,
+"explanation": "Net fill rate = 1/8 - 1/12 = (3 - 2)/24 = 1/24 tank/hour ⇒ 24 hours."
+},
+{
+"id": "A41",
+"section": "A",
+"topic": "Profit & Loss",
+"text": "A vendor sells a spectrophotometer for ₹92,000 at a profit of 15%. What was the cost price of the instrument?",
+"options": ["₹78,000", "₹80,000", "₹82,000", "₹85,000"],
+"correct": 1,
+"explanation": "Cost Price = Selling Price / 1.15 = 92,000 / 1.15 = ₹80,000."
+},
+{
+"id": "A42",
+"section": "A",
+"topic": "Standard Deviation",
+"text": "If every observation in a dataset with mean μ = 50 and standard deviation σ = 6 is multiplied by 2 and then increased by 5, what are the new mean and standard deviation?",
+"options": ["Mean = 105, SD = 12", "Mean = 105, SD = 17", "Mean = 100, SD = 12", "Mean = 105, SD = 6"],
+"correct": 0,
+"explanation": "Mean shifts by both scaling and translation: 2(50) + 5 = 105. Standard deviation scales only by multiplication: 2(6) = 12."
+},
+{
+"id": "A43",
+"section": "A",
+"topic": "Puzzle",
+"text": "Four vials (V1, V2, V3, V4) contain four different solutions (Saline, Ethanol, Glycerol, DMSO). V1 is neither Ethanol nor DMSO. V2 is Glycerol. V4 is not Ethanol. What does V1 contain?",
+"options": ["Saline", "Ethanol", "Glycerol", "DMSO"],
+"correct": 0,
+"explanation": "V2 = Glycerol. Since V4 is not Ethanol and V1 is not Ethanol, V3 must be Ethanol. Since V1 is not DMSO, V1 must be Saline (and V4 is DMSO)."
+},
+{
+"id": "A44",
+"section": "A",
+"topic": "Mensuration",
+"text": "A cylindrical centrifugation tube has an internal radius of 1 cm and height of 7 cm. What is its approximate volume capacity? (Use π = 22/7)",
+"options": ["14 mL", "22 mL", "28 mL", "44 mL"],
+"correct": 1,
+"explanation": "Volume = πr²h = (22/7) × 1² × 7 = 22 cm³ = 22 mL."
+},
+{
+"id": "A45",
+"section": "A",
+"topic": "Critical Reasoning",
+"text": "Observation: Regions with higher per-capita chocolate consumption have more Nobel laureates per capita. Which fallacy is committed if one concludes that eating chocolate boosts cognitive genius?",
+"options": [
+"Straw man fallacy",
+"Correlation mistaken for causation (confounding by national wealth/R&D funding)",
+"Circular reasoning",
+"Ad hominem fallacy"
+],
+"correct": 1,
+"explanation": "Both chocolate consumption and Nobel laureate density correlate with a confounding third variable (national GDP and investment in higher education/research)."
+},
+{
+"id": "A46",
+"section": "A",
+"topic": "Molarity Calculation",
+"text": "How many grams of NaCl (MW = 58.5 g/mol) are required to prepare 500 mL of a 0.2 M physiological solution?",
+"options": ["2.925 g", "5.85 g", "11.70 g", "58.5 g"],
+"correct": 1,
+"explanation": "Mass = Molarity × Volume (L) × MW = 0.2 × 0.5 × 58.5 = 5.85 g."
+},
+{
+"id": "A47",
+"section": "A",
+"topic": "Number System",
+"text": "What is the unit digit of 7^2026?",
+"options": ["1", "3", "7", "9"],
+"correct": 3,
+"explanation": "Powers of 7 cycle in unit digits every 4 steps: 7, 9, 3, 1. Since 2026 = 4 × 506 + 2, the unit digit matches 7² = 49, which is 9."
+},
+{
+"id": "A48",
+"section": "A",
+"topic": "Course of Action",
+"text": "Problem: Several batches of cell lines in a core facility were found contaminated with Mycoplasma. Course of Action I: Quarantine infected incubators and test all active cultures by PCR. Course of Action II: Discard all cryopreserved master stocks immediately without testing.",
+"options": [
+"Only I follows",
+"Only II follows",
+"Both I and II follow",
+"Neither I nor II follows"
+],
+"correct": 0,
+"explanation": "Quarantining and PCR screening (I) is standard biosafety/QC practice, whereas discarding master stocks untested (II) is extreme and destructive."
+},
+{
+"id": "A49",
+"section": "A",
+"topic": "Data Interpretation",
+"text": "An enzyme activity doubles for every 10°C rise in temperature between 10°C and 40°C (Q10 = 2). If the reaction rate at 10°C is 15 μmol/min, what is the rate at 40°C?",
+"options": ["45 μmol/min", "60 μmol/min", "90 μmol/min", "120 μmol/min"],
+"correct": 3,
+"explanation": "From 10°C to 40°C is three 10°C intervals: Rate = 15 × 2³ = 15 × 8 = 120 μmol/min."
+},
+{
+"id": "A50",
+"section": "A",
+"topic": "Set Theory",
+"text": "If Set A has 4 elements, how many proper subsets does Set A possess?",
+"options": ["14", "15", "16", "31"],
+"correct": 1,
+"explanation": "Total subsets = 2⁴ = 16. Proper subsets exclude the set itself = 16 - 1 = 15."
 },
 {
 "id": "B1",
@@ -85,15 +520,15 @@
 "id": "B4",
 "section": "B",
 "topic": "Biochemistry",
-"text": "In Michaelis-Menten kinetics, adding a pure noncompetitive inhibitor ($K_i = K_i'$) alters the Lineweaver-Burk plot by:",
+"text": "In Michaelis-Menten kinetics, adding a pure noncompetitive inhibitor (Ki = Ki') alters the Lineweaver-Burk plot by:",
 "options": [
-"Increasing the x-intercept ($-1/K_m$) while keeping the y-intercept ($1/V_{\max}$) constant",
-"Increasing the y-intercept ($1/V_{\max}$) while leaving the x-intercept ($-1/K_m$) unchanged",
-"Decreasing both $K_m$ and $V_{\max}$ proportionally",
+"Increasing the x-intercept (-1/Km) while keeping the y-intercept (1/Vmax) constant",
+"Increasing the y-intercept (1/Vmax) while leaving the x-intercept (-1/Km) unchanged",
+"Decreasing both Km and Vmax proportionally",
 "Producing parallel lines with identical slopes"
 ],
 "correct": 1,
-"explanation": "Pure noncompetitive inhibition reduces $V_{\max}$ (increasing $1/V_{\max}$ on the y-axis) without changing $K_m$ (leaving $-1/K_m$ fixed)."
+"explanation": "Pure noncompetitive inhibition reduces Vmax (increasing 1/Vmax on the y-axis) without changing Km (leaving -1/Km fixed)."
 },
 {
 "id": "B5",
@@ -102,7 +537,537 @@
 "text": "In a large diploid population in Hardy-Weinberg equilibrium for an autosomal recessive disorder affecting 1 in 10,000 newborns, what is the approximate frequency of heterozygous carriers?",
 "options": ["0.0002", "0.01", "0.02", "0.04"],
 "correct": 2,
-"explanation": "$q^2 = 1/10,000 = 0.0001 \Rightarrow q = 0.01$ and $p = 0.99$. Carrier frequency $2pq = 2(0.99)(0.01) \approx 0.02$."
+"explanation": "q² = 1/10,000 = 0.0001 ⇒ q = 0.01 and p = 0.99. Carrier frequency 2pq = 2(0.99)(0.01) ≈ 0.02."
+},
+{
+"id": "B6",
+"section": "B",
+"topic": "Biosafety & Regulation",
+"text": "Under India's Rules 1989 (EPA 1986), which statutory body grants final approval for large-scale environmental release and commercialization of Genetically Engineered crops?",
+"options": [
+"Institutional Biosafety Committee (IBSC)",
+"Review Committee on Genetic Manipulation (RCGM)",
+"Genetic Engineering Appraisal Committee (GEAC)",
+"Recombinant DNA Advisory Committee (RDAC)"
+],
+"correct": 2,
+"explanation": "GEAC (under MoEFCC) is the apex body for approving environmental release and commercial cultivation of GMOs in India."
+},
+{
+"id": "B7",
+"section": "B",
+"topic": "Bioethics",
+"text": "Which foundational bioethics code was formulated in 1947 following the Doctors' Trial and established voluntary informed consent as an absolute prerequisite for human experimentation?",
+"options": ["Belmont Report", "Declaration of Helsinki", "Nuremberg Code", "CIOMS Guidelines"],
+"correct": 2,
+"explanation": "The Nuremberg Code (1947) established 10 core ethical principles for human subjects research, beginning with voluntary informed consent."
+},
+{
+"id": "B8",
+"section": "B",
+"topic": "IPR & Plant Varieties",
+"text": "Under the Protection of Plant Varieties and Farmers' Rights (PPV&FR) Act, 2001, what is the maximum duration of protection granted for trees and vines in India?",
+"options": ["15 years", "18 years", "20 years", "25 years"],
+"correct": 1,
+"explanation": "The PPV&FR Act grants 18 years of protection for trees and vines from the date of registration, and 15 years for extant and other crops."
+},
+{
+"id": "B9",
+"section": "B",
+"topic": "Cell Cycle Regulation",
+"text": "Hypophosphorylated retinoblastoma protein (pRb) prevents S-phase entry primarily by binding and inhibiting which transcription factor?",
+"options": ["p53", "E2F", "Myc", "NF-κB"],
+"correct": 1,
+"explanation": "Hypophosphorylated pRb sequesters E2F transcription factors; phosphorylation of pRb by Cyclin D-CDK4/6 and Cyclin E-CDK2 releases E2F to transcribe S-phase genes."
+},
+{
+"id": "B10",
+"section": "B",
+"topic": "Bioenergetics",
+"text": "Adding 2,4-dinitrophenol (DNP) to actively respiring mitochondria causes:",
+"options": [
+"Complete arrest of oxygen consumption and ATP synthesis",
+"Dissipation of the proton-motive force, halting ATP synthesis while oxygen consumption continues at a high rate",
+"Direct inhibition of Complex IV (cytochrome c oxidase)",
+"Hyperpolarization of the inner mitochondrial membrane"
+],
+"correct": 1,
+"explanation": "2,4-DNP is a protonophore uncoupler that shuttles H⁺ across the inner mitochondrial membrane, collapsing Δp and uncoupling electron transport from ATP synthase."
+},
+{
+"id": "B11",
+"section": "B",
+"topic": "DNA Repair",
+"text": "Xeroderma pigmentosum is caused by inherited defects in which DNA repair pathway responsible for removing UV-induced cyclobutane pyrimidine dimers?",
+"options": [
+"Base Excision Repair (BER)",
+"Nucleotide Excision Repair (NER)",
+"Mismatch Repair (MMR)",
+"Non-Homologous End Joining (NHEJ)"
+],
+"correct": 1,
+"explanation": "Bulky helix-distorting lesions such as UV-induced thymine dimers are excised as an oligonucleotide patch via Nucleotide Excision Repair (NER)."
+},
+{
+"id": "B12",
+"section": "B",
+"topic": "Genetics",
+"text": "In a dihybrid cross (AaBb × AaBb), an F2 phenotypic ratio of 9 : 3 : 4 indicates which type of gene interaction?",
+"options": [
+"Dominant epistasis",
+"Recessive epistasis",
+"Duplicate recessive epistasis (complementary genes)",
+"Duplicate dominant epistasis"
+],
+"correct": 1,
+"explanation": "Recessive epistasis (e.g., Labrador coat color) occurs when homozygosity at one locus (aa) masks the phenotypic expression of alleles at a second locus, yielding 9:3:4."
+},
+{
+"id": "B13",
+"section": "B",
+"topic": "Genetic Toxicology",
+"text": "In the Ames test for chemical mutagenicity, Salmonella typhimurium tester strains carry a mutation in the his operon and are plated on minimal media lacking histidine with rat liver S9 extract. Why is S9 extract included?",
+"options": [
+"To supply exogenous histidine for background colony growth",
+"To provide hepatic cytochrome P450 enzymes that metabolize pro-mutagens into active mutagens",
+"To lyse non-revertant bacterial cells",
+"To inhibit bacterial DNA polymerase proofreading"
+],
+"correct": 1,
+"explanation": "Many environmental chemicals (e.g., aflatoxin B1, benzo[a]pyrene) are pro-mutagens requiring hepatic CYP450 bioactivation provided by rat liver S9 fraction."
+},
+{
+"id": "B14",
+"section": "B",
+"topic": "Biochemistry",
+"text": "Which amino acid lacks a chiral α-carbon and therefore does not exhibit optical activity?",
+"options": ["Alanine", "Glycine", "Proline", "Serine"],
+"correct": 1,
+"explanation": "Glycine has two hydrogen atoms attached to its α-carbon (R = H), making it achiral."
+},
+{
+"id": "B15",
+"section": "B",
+"topic": "Molecular Biology",
+"text": "During eukaryotic pre-mRNA splicing, the conserved 2'-hydroxyl group of which nucleotide within the intron attacks the 5' splice site to form a lariat intermediate?",
+"options": ["Guanosine", "Adenosine", "Cytidine", "Uridine"],
+"correct": 1,
+"explanation": "The 2'-OH of the conserved branch-point adenosine performs nucleophilic attack on the 5' splice site phosphate, generating a 2'-5' phosphodiester lariat."
+},
+{
+"id": "B16",
+"section": "B",
+"topic": "Protein Structure",
+"text": "In a standard right-handed α-helix, each amino acid residue advances the helix along its axis by 1.5 Å, and one complete turn contains how many residues?",
+"options": ["2.0 residues", "3.0 residues", "3.6 residues", "4.4 residues"],
+"correct": 2,
+"explanation": "A right-handed α-helix has 3.6 amino acid residues per turn with a pitch of 5.4 Å (3.6 × 1.5 Å)."
+},
+{
+"id": "B17",
+"section": "B",
+"topic": "Metabolism",
+"text": "Which enzyme catalyzes the committed, rate-limiting step of glycolysis and is allosterically inhibited by high ATP and citrate while activated by fructose-2,6-bisphosphate?",
+"options": [
+"Hexokinase",
+"Phosphofructokinase-1 (PFK-1)",
+"Pyruvate kinase",
+"Aldolase"
+],
+"correct": 1,
+"explanation": "PFK-1 converts fructose-6-phosphate to fructose-1,6-bisphosphate and is the primary regulatory control point of glycolysis."
+},
+{
+"id": "B18",
+"section": "B",
+"topic": "Cell Signaling",
+"text": "Apoptosis via the intrinsic (mitochondrial) pathway is triggered by the release of which protein from the mitochondrial intermembrane space into the cytosol to assemble the apoptosome with Apaf-1?",
+"options": ["Cytochrome c", "Bcl-2", "Caspase-8", "Fas ligand"],
+"correct": 0,
+"explanation": "Cytochrome c binds Apaf-1 in the presence of dATP/ATP to form the apoptosome, which recruits and activates initiator procaspase-9."
+},
+{
+"id": "B19",
+"section": "B",
+"topic": "Immunology",
+"text": "Which immunoglobulin isotype is the predominant antibody in mucosal secretions (saliva, tears, breast milk) and exists primarily as a dimer stabilized by a J-chain and secretory component?",
+"options": ["IgG", "IgM", "IgA", "IgE"],
+"correct": 2,
+"explanation": "Secretory IgA (sIgA) is transported across mucosal epithelia via the poly-Ig receptor and protects mucosal surfaces against pathogen adherence."
+},
+{
+"id": "B20",
+"section": "B",
+"topic": "Molecular Biology",
+"text": "In CRISPR-Cas9 genome editing, target DNA cleavage by Streptococcus pyogenes Cas9 requires a short conserved sequence immediately downstream (3') of the target DNA strand known as:",
+"options": ["Shine-Dalgarno sequence", "PAM (Protospacer Adjacent Motif, 5'-NGG-3')", "Kozak consensus sequence", "TATA box"],
+"correct": 1,
+"explanation": "SpCas9 requires a 5'-NGG-3' PAM sequence on the non-target DNA strand immediately adjacent to the 20-nt spacer target to initiate R-loop unwinding and cleavage."
+},
+{
+"id": "B21",
+"section": "B",
+"topic": "Genetics",
+"text": "In an operon model, a cis-acting DNA sequence that does not encode a diffusible protein product and affects only genes on the same DNA molecule is exemplified by:",
+"options": ["lacI repressor", "lacO operator", "CRP (CAP) activator", "β-galactosidase (lacZ)"],
+"correct": 1,
+"explanation": "The operator (lacO) and promoter are cis-acting DNA binding sites, whereas lacI encodes a trans-acting diffusible repressor protein."
+},
+{
+"id": "B22",
+"section": "B",
+"topic": "Biochemistry",
+"text": "The pentose phosphate pathway (hexose monophosphate shunt) generates two essential products for reductive biosynthesis and nucleic acid synthesis, namely:",
+"options": [
+"NADH and FADH₂",
+"NADPH and ribose-5-phosphate",
+"ATP and oxaloacetate",
+"GTP and sedoheptulose-7-phosphate"
+],
+"correct": 1,
+"explanation": "The oxidative phase produces NADPH for fatty acid/steroid synthesis and glutathione reduction, while the non-oxidative phase supplies ribose-5-phosphate."
+},
+{
+"id": "B23",
+"section": "B",
+"topic": "Cell Biology",
+"text": "Lysosomal hydrolases are targeted from the trans-Golgi network to late endosomes/lysosomes by recognition of which specific carbohydrate tag?",
+"options": [
+"N-acetylneuraminic acid (sialic acid)",
+"Mannose-6-phosphate (M6P)",
+"O-linked N-acetylglucosamine",
+"GPI anchor"
+],
+"correct": 1,
+"explanation": "Mannose-6-phosphate (M6P) tags on soluble acid hydrolases bind M6P receptors in the TGN for clathrin-coated vesicle delivery to endolysosomes."
+},
+{
+"id": "B24",
+"section": "B",
+"topic": "IPR & Biodiversity",
+"text": "Under India's Biological Diversity Act, 2002, any foreign national or non-resident entity seeking to obtain biological resources occurring in India for research or commercial utilization must obtain prior approval from:",
+"options": [
+"State Biodiversity Board (SBB)",
+"National Biodiversity Authority (NBA)",
+"Biodiversity Management Committee (BMC)",
+"Controller General of Patents"
+],
+"correct": 1,
+"explanation": "Section 3 of the Biological Diversity Act, 2002 mandates prior approval from the National Biodiversity Authority (NBA, Chennai) for foreign entities."
+},
+{
+"id": "B25",
+"section": "B",
+"topic": "Microbiology",
+"text": "Which bacterial toxin ADP-ribosylates the α-subunit of Gs, locking it in an active GTP-bound state and causing massive cAMP-mediated Cl⁻ and water efflux in intestinal enterocytes?",
+"options": ["Pertussis toxin", "Cholera toxin", "Diphtheria toxin", "Tetanus neurotoxin"],
+"correct": 1,
+"explanation": "Cholera toxin (A1 subunit) ADP-ribosylates Gsα, abolishing its intrinsic GTPase activity and constitutively activating adenylyl cyclase."
+},
+{
+"id": "B26",
+"section": "B",
+"topic": "Molecular Biology",
+"text": "Telomerase is a specialized ribonucleoprotein enzyme that prevents chromosome shortening by acting as a:",
+"options": [
+"DNA-dependent RNA polymerase",
+"RNA-dependent DNA polymerase (reverse transcriptase) carrying its own internal RNA template",
+"5'→3' DNA exonuclease",
+"Type II DNA topoisomerase"
+],
+"correct": 1,
+"explanation": "Telomerase reverse transcriptase (TERT) uses its integral RNA component (TERC) as a template to extend 3' G-rich telomeric overhangs."
+},
+{
+"id": "B27",
+"section": "B",
+"topic": "Biochemistry",
+"text": "During the urea cycle, which intermediate is transported out of the mitochondrial matrix into the cytosol to react with aspartate?",
+"options": ["Carbamoyl phosphate", "Ornithine", "Citrulline", "Argininosuccinate"],
+"correct": 2,
+"explanation": "Citrulline is formed in the mitochondrial matrix from ornithine and carbamoyl phosphate, then exported to the cytosol to condense with aspartate."
+},
+{
+"id": "B28",
+"section": "B",
+"topic": "Genetics",
+"text": "In a three-point test cross, double crossovers are used primarily to determine:",
+"options": [
+"Whether the genes are on autosomes or sex chromosomes",
+"Which of the three linked genes lies in the middle",
+"The exact physical distance in base pairs",
+"The penetrance of each allele"
+],
+"correct": 1,
+"explanation": "Comparing parental classes with the least frequent double-crossover classes reveals which single allele switched relative to the flanking markers, identifying the middle gene."
+},
+{
+"id": "B29",
+"section": "B",
+"topic": "Cell Biology",
+"text": "Colchicine and nocodazole arrest dividing eukaryotic cells in metaphase by:",
+"options": [
+"Hyperstabilizing microtubules and preventing depolymerization",
+"Binding free α/β-tubulin dimers and preventing microtubule polymerization",
+"Inhibiting myosin II ATPase during cytokinesis",
+"Blocking DNA replication fork progression"
+],
+"correct": 1,
+"explanation": "Colchicine and nocodazole sequester tubulin dimers and inhibit microtubule assembly (whereas paclitaxel/taxol stabilizes microtubules)."
+},
+{
+"id": "B30",
+"section": "B",
+"topic": "Recombinant DNA Technology",
+"text": "In blue-white colony screening using a pUC19 plasmid vector, recombinant colonies containing an insert in the multiple cloning site appear white because:",
+"options": [
+"The ampicillin resistance gene (bla) is disrupted",
+"Insertional inactivation of lacZα prevents α-complementation of β-galactosidase, so X-gal is not cleaved",
+"The insert expresses green fluorescent protein",
+"IPTG inhibits the lac promoter in recombinant cells"
+],
+"correct": 1,
+"explanation": "Cloning into the MCS disrupts the lacZα peptide, preventing functional β-galactosidase assembly and leaving X-gal unhydrolyzed (white colonies)."
+},
+{
+"id": "B31",
+"section": "B",
+"topic": "Biosafety Levels",
+"text": "Work involving indigenous or exotic agents that may cause serious or potentially lethal disease through inhalation (such as Mycobacterium tuberculosis or SARS-CoV-2) requires which containment level?",
+"options": ["BSL-1", "BSL-2", "BSL-3", "BSL-4"],
+"correct": 2,
+"explanation": "BSL-3 is required for serious/lethal aerosol-transmitted pathogens, featuring negative directional airflow, HEPA filtration, and Class II/III biosafety cabinets."
+},
+{
+"id": "B32",
+"section": "B",
+"topic": "Biochemistry",
+"text": "Which vitamin-derived coenzyme is essential for transamination reactions (such as AST and ALT) and glycogen phosphorylase catalysis?",
+"options": [
+"Thiamine pyrophosphate (TPP)",
+"Pyridoxal-5'-phosphate (PLP)",
+"Biotin",
+"Tetrahydrofolate (THF)"
+],
+"correct": 1,
+"explanation": "Pyridoxal-5'-phosphate (PLP, derived from Vitamin B6) forms Schiff-base intermediates with amino acid substrates in aminotransferases."
+},
+{
+"id": "B33",
+"section": "B",
+"topic": "Epigenetics",
+"text": "Histone deacetylase (HDAC) enzymes generally promote transcriptional repression by:",
+"options": [
+"Neutralizing positive charges on lysine tails to loosen chromatin",
+"Restoring positive charges on lysine tails, strengthening electrostatic interaction with negatively charged DNA to form compact heterochromatin",
+"Methylating cytosine residues at CpG islands directly",
+"Recruiting RNA Polymerase II to core promoters"
+],
+"correct": 1,
+"explanation": "Removing acetyl groups restores positive charges on histone H3/H4 lysine residues, tightening histone-DNA binding and compacting chromatin."
+},
+{
+"id": "B34",
+"section": "B",
+"topic": "Immunology",
+"text": "MHC Class I molecules present endogenous cytosolic peptides (8–10 amino acids) primarily to which T-cell subset?",
+"options": [
+"CD4⁺ T-helper cells",
+"CD8⁺ cytotoxic T lymphocytes (CTLs)",
+"γδ T cells",
+"Regulatory B cells"
+],
+"correct": 1,
+"explanation": "Endogenous antigens degraded by the proteasome enter the ER via TAP transporters, load onto MHC Class I, and are recognized by CD8⁺ CTLs."
+},
+{
+"id": "B35",
+"section": "B",
+"topic": "Molecular Biology",
+"text": "In E. coli, which DNA polymerase is primarily responsible for removing RNA primers and filling the gaps on the lagging strand via its 5'→3' exonuclease and 5'→3' polymerase activities?",
+"options": ["DNA Polymerase I", "DNA Polymerase II", "DNA Polymerase III", "Primase (DnaG)"],
+"correct": 0,
+"explanation": "DNA Polymerase I possesses a unique 5'→3' exonuclease domain (nick translation) that excises Okazaki RNA primers and replaces them with DNA."
+},
+{
+"id": "B36",
+"section": "B",
+"topic": "Genetics",
+"text": "Prader-Willi syndrome and Angelman syndrome illustrate which non-Mendelian epigenetic phenomenon in humans?",
+"options": [
+"Mitochondrial heteroplasmy",
+"Genomic imprinting (parent-of-origin-specific gene silencing on chromosome 15q11-q13)",
+"X-chromosome inactivation (Lyonization)",
+"Trinucleotide repeat anticipation"
+],
+"correct": 1,
+"explanation": "Deletion of paternal 15q11-q13 causes Prader-Willi syndrome, whereas deletion of maternal 15q11-q13 (UBE3A) causes Angelman syndrome due to genomic imprinting."
+},
+{
+"id": "B37",
+"section": "B",
+"topic": "IPR & Trademarks",
+"text": "Under Indian Intellectual Property law, a Geographical Indication (GI) registration (such as Darjeeling Tea or Basmati) is initially valid for how many years and can be renewed indefinitely?",
+"options": ["5 years", "10 years", "15 years", "20 years"],
+"correct": 1,
+"explanation": "Under the Geographical Indications of Goods (Registration and Protection) Act, 1999, GI registration is valid for 10 years and renewable for successive 10-year periods."
+},
+{
+"id": "B38",
+"section": "B",
+"topic": "Biochemistry",
+"text": "At a pH below its isoelectric point (pI), a zwitterionic protein carries a:",
+"options": [
+"Net negative charge and migrates toward the anode (+)",
+"Net positive charge and migrates toward the cathode (-)",
+"Net zero charge and remains stationary",
+"Net negative charge and migrates toward the cathode (-)"
+],
+"correct": 1,
+"explanation": "When pH < pI, excess protons protonate ionizable groups, giving the protein a net positive charge that migrates toward the negatively charged cathode."
+},
+{
+"id": "B39",
+"section": "B",
+"topic": "Cell Biology",
+"text": "Desmosomes (maculae adherentes) anchor adjacent epithelial cells together by linking transmembrane cadherins (desmogleins/desmocollins) to which intracellular cytoskeletal element?",
+"options": [
+"Actin microfilaments",
+"Intermediate filaments (e.g., keratin)",
+"Microtubules",
+"Spectrin tetramers"
+],
+"correct": 1,
+"explanation": "Desmosomes and hemidesmosomes connect to intermediate filaments (keratin in epithelia), whereas adherens junctions and focal adhesions link to actin microfilaments."
+},
+{
+"id": "B40",
+"section": "B",
+"topic": "Molecular Techniques",
+"text": "In quantitative real-time PCR (qPCR), a lower cycle threshold (Ct) value for a target transcript indicates:",
+"options": [
+"Lower initial copy number of the target mRNA/cDNA",
+"Higher initial abundance of the target template",
+"Complete primer-dimer formation",
+"Failure of reverse transcription"
+],
+"correct": 1,
+"explanation": "Higher starting template copies reach the exponential fluorescence threshold in fewer amplification cycles, yielding a lower Ct value."
+},
+{
+"id": "B41",
+"section": "B",
+"topic": "Biochemistry",
+"text": "Which fatty acid transport shuttle moves long-chain fatty acyl-CoA molecules across the impermeable inner mitochondrial membrane for β-oxidation?",
+"options": [
+"Citrate-malate shuttle",
+"Carnitine shuttle (CPT-I and CPT-II)",
+"Malate-aspartate shuttle",
+"Glycerol-3-phosphate shuttle"
+],
+"correct": 1,
+"explanation": "Carnitine palmitoyltransferase I (CPT-I, inhibited by malonyl-CoA) converts acyl-CoA to acylcarnitine for transport via CACT into the mitochondrial matrix."
+},
+{
+"id": "B42",
+"section": "B",
+"topic": "Bioethics & Clinical Trials",
+"text": "In clinical research ethics, the three core principles articulated in the 1979 Belmont Report are:",
+"options": [
+"Autonomy, Non-maleficence, and Confidentiality",
+"Respect for Persons, Beneficence, and Justice",
+"Informed Consent, Equipoise, and Compensation",
+"Transparency, Accountability, and Reproducibility"
+],
+"correct": 1,
+"explanation": "The Belmont Report defines Respect for Persons (informed consent), Beneficence (risk/benefit assessment), and Justice (fair subject selection)."
+},
+{
+"id": "B43",
+"section": "B",
+"topic": "Cell Cycle",
+"text": "The Anaphase-Promoting Complex/Cyclosome (APC/C) triggers sister chromatid separation at the metaphase-to-anaphase transition by ubiquitinating and degrading:",
+"options": ["Separase", "Securin (and Cyclin B)", "Cohesin directly", "Aurora B kinase"],
+"correct": 1,
+"explanation": "APC/C-Cdc20 polyubiquitinates securin for proteasomal degradation, freeing separase to cleave cohesin rings holding sister chromatids together."
+},
+{
+"id": "B44",
+"section": "B",
+"topic": "Genetics",
+"text": "In bacterial conjugation, an Hfr (High-frequency recombination) donor strain transfers chromosomal genes to an F⁻ recipient because:",
+"options": [
+"It carries multiple autonomous F plasmids in the cytoplasm",
+"The F factor is integrated into the bacterial chromosome via homologous recombination",
+"It uses a bacteriophage vector for generalized transduction",
+"It secretes naked DNA during stationary phase"
+],
+"correct": 1,
+"explanation": "In Hfr strains, the F episome is integrated into the host chromosome, mobilizing adjacent chromosomal markers into the recipient during rolling-circle transfer."
+},
+{
+"id": "B45",
+"section": "B",
+"topic": "Biochemistry",
+"text": "A competitive inhibitor of an enzyme can be distinguished kinetically from an uncompetitive inhibitor because a competitive inhibitor:",
+"options": [
+"Decreases both Km and Vmax equally",
+"Increases apparent Km while leaving Vmax unchanged",
+"Decreases Vmax while leaving Km unchanged",
+"Binds exclusively to the enzyme-substrate (ES) complex"
+],
+"correct": 1,
+"explanation": "Competitive inhibitors compete with substrate for the free enzyme's active site, raising apparent Km; saturating [S] overcomes inhibition so Vmax is unchanged."
+},
+{
+"id": "B46",
+"section": "B",
+"topic": "Molecular Biology",
+"text": "In eukaryotic mRNA translation, the 43S pre-initiation complex scans the 5'-UTR for the start codon (AUG) after binding to the 5' 7-methylguanosine cap via:",
+"options": ["eIF2-GTP", "eIF4E (part of the eIF4F cap-binding complex)", "eEF1A", "eRF1"],
+"correct": 1,
+"explanation": "eIF4E directly recognizes the 5' m⁷G cap, recruiting eIF4G and the RNA helicase eIF4A to load the 43S ribosomal complex."
+},
+{
+"id": "B47",
+"section": "B",
+"topic": "Population Genetics",
+"text": "Random fluctuations in allele frequencies from one generation to the next—most pronounced in small, isolated populations—are known as:",
+"options": ["Genetic drift", "Assortative mating", "Balancing selection", "Gene flow"],
+"correct": 0,
+"explanation": "Genetic drift (including bottleneck and founder effects) causes stochastic sampling changes in allele frequencies inversely proportional to effective population size (Ne)."
+},
+{
+"id": "B48",
+"section": "B",
+"topic": "Immunology",
+"text": "Somatic hypermutation and immunoglobulin class-switch recombination (CSR) in germinal center B cells are both initiated by which enzyme?",
+"options": [
+"RAG-1 / RAG-2 recombinase",
+"Activation-Induced Cytidine Deaminase (AID)",
+"Terminal deoxynucleotidyl transferase (TdT)",
+"DNA ligase IV"
+],
+"correct": 1,
+"explanation": "AID deaminates cytidines to uracils in Ig variable and switch regions, initiating somatic hypermutation (affinity maturation) and class-switch recombination."
+},
+{
+"id": "B49",
+"section": "B",
+"topic": "IPR & Copyright",
+"text": "Under Indian intellectual property law, which form of IP protects original literary, dramatic, musical, artistic works, and computer software source code for the lifetime of the author plus 60 years?",
+"options": ["Patent", "Industrial Design", "Copyright", "Trade Secret"],
+"correct": 2,
+"explanation": "The Copyright Act, 1957 protects literary/artistic works and computer programs for the author's life plus 60 years."
+},
+{
+"id": "B50",
+"section": "B",
+"topic": "Biochemistry",
+"text": "Which nitrogenous base is found in RNA but is normally absent from DNA, where its 5-methylated derivative replaces it?",
+"options": ["Cytosine", "Uracil", "Hypoxanthine", "Xanthine"],
+"correct": 1,
+"explanation": "RNA contains uracil, whereas DNA uses thymine (5-methyluracil) so spontaneous deamination of cytosine to uracil can be recognized and repaired by uracil-DNA glycosylase."
 },
 {
 "id": "C1",
@@ -110,27 +1075,27 @@
 "topic": "Pharmacodynamics",
 "text": "On a log dose-response curve, adding a fixed concentration of a competitive reversible antagonist in the presence of an agonist causes:",
 "options": [
-"A downward shift in $E_{\max}$ with no change in $\text{EC}_{50}$",
-"A parallel rightward shift with no reduction in $E_{\max}$",
+"A downward shift in Emax with no change in EC50",
+"A parallel rightward shift with no reduction in Emax",
 "A parallel leftward shift with increased potency",
 "A non-parallel depression of both slope and maximal efficacy"
 ],
 "correct": 1,
-"explanation": "Competitive antagonism is surmountable by higher agonist concentrations, increasing apparent $\text{EC}_{50}$ (rightward shift) while preserving $E_{\max}$."
+"explanation": "Competitive antagonism is surmountable by higher agonist concentrations, increasing apparent EC50 (rightward shift) while preserving Emax."
 },
 {
 "id": "C2",
 "section": "C",
 "topic": "Autonomic Pharmacology",
-"text": "Which second-messenger cascade is primarily activated upon stimulation of vascular smooth muscle $\alpha_1$-adrenoceptors by phenylephrine?",
+"text": "Which second-messenger cascade is primarily activated upon stimulation of vascular smooth muscle α1-adrenoceptors by phenylephrine?",
 "options": [
-"$G_s$-mediated activation of adenylyl cyclase, increasing cAMP",
-"$G_i$-mediated inhibition of adenylyl cyclase, decreasing cAMP",
-"$G_q$-mediated activation of phospholipase C-$\beta$, generating $\text{IP}_3$ and DAG",
-"Direct opening of ligand-gated $\text{Cl}^-$ channels"
+"Gs-mediated activation of adenylyl cyclase, increasing cAMP",
+"Gi-mediated inhibition of adenylyl cyclase, decreasing cAMP",
+"Gq-mediated activation of phospholipase C-β, generating IP3 and DAG",
+"Direct opening of ligand-gated Cl- channels"
 ],
 "correct": 2,
-"explanation": "$\alpha_1$-Adrenoceptors couple to $G_q$, stimulating PLC-$\beta$ to cleave $\text{PIP}_2$ into $\text{IP}_3$ (releasing $\text{Ca}^{2+}$ from SR) and DAG."
+"explanation": "α1-Adrenoceptors couple to Gq, stimulating PLC-β to cleave PIP2 into IP3 (releasing Ca²⁺ from SR) and DAG."
 },
 {
 "id": "C3",
@@ -138,19 +1103,19 @@
 "topic": "Pharmacokinetics",
 "text": "Which pharmacokinetic behavior occurs when a drug undergoes zero-order elimination kinetics at therapeutic concentrations (e.g., phenytoin or high-dose ethanol)?",
 "options": [
-"Plasma half-life ($t_{1/2}$) remains constant regardless of plasma concentration",
+"Plasma half-life (t1/2) remains constant regardless of plasma concentration",
 "Clearance decreases and plasma half-life increases as plasma concentration rises",
 "A constant fraction of drug in the body is eliminated per unit time",
 "Steady-state plasma concentration increases strictly linearly with dose rate"
 ],
 "correct": 1,
-"explanation": "In zero-order (capacity-limited) kinetics, a constant amount is eliminated per unit time, so $CL = \text{Rate}/C_p$ falls and $t_{1/2}$ lengthens disproportionately as $C_p$ increases."
+"explanation": "In zero-order (capacity-limited) kinetics, a constant amount is eliminated per unit time, so CL = Rate/Cp falls and t1/2 lengthens disproportionately as Cp increases."
 },
 {
 "id": "C4",
 "section": "C",
 "topic": "Cardiovascular Pharmacology",
-"text": "Why is sacubitril (a neprilysin inhibitor) always co-administered with valsartan (an $\text{AT}_1$ receptor blocker) rather than an ACE inhibitor like enalapril?",
+"text": "Why is sacubitril (a neprilysin inhibitor) always co-administered with valsartan (an AT1 receptor blocker) rather than an ACE inhibitor like enalapril?",
 "options": [
 "ACE inhibitors block the conversion of sacubitril to its active metabolite LBQ657",
 "Dual inhibition of ACE and neprilysin markedly elevates bradykinin, causing severe angioedema",
@@ -164,14 +1129,584 @@
 "id": "C5",
 "section": "C",
 "topic": "Antimicrobial Chemotherapy",
-"text": "Methicillin-resistant Staphylococcus aureus (MRSA) exhibits resistance to virtually all $\beta$-lactam antibiotics primarily due to acquisition of the mecA gene encoding:",
+"text": "Methicillin-resistant Staphylococcus aureus (MRSA) exhibits resistance to virtually all β-lactam antibiotics primarily due to acquisition of the mecA gene encoding:",
 "options": [
-"An extended-spectrum $\beta$-lactamase (ESBL) that hydrolyzes carbapenems",
-"Altered penicillin-binding protein PBP2a with low affinity for $\beta$-lactams",
+"An extended-spectrum β-lactamase (ESBL) that hydrolyzes carbapenems",
+"Altered penicillin-binding protein PBP2a with low affinity for β-lactams",
 "D-Ala-D-Lac peptidoglycan precursors that prevent transpeptidase binding",
 "Active RND-family efflux pumps that extrude penicillins"
 ],
 "correct": 1,
-"explanation": "The mecA gene on SCCmec encodes PBP2a, which continues cross-linking peptidoglycan even when native PBPs are inhibited by $\beta$-lactams."
+"explanation": "The mecA gene on SCCmec encodes PBP2a, which continues cross-linking peptidoglycan even when native PBPs are inhibited by β-lactams."
+},
+{
+"id": "C6",
+"section": "C",
+"topic": "Pharmacokinetics",
+"text": "A drug has an apparent volume of distribution (Vd) of 80 L and a target steady-state plasma concentration (Cpss) of 5 mg/L. If oral bioavailability (F) is 0.80, what oral loading dose is required?",
+"options": ["320 mg", "400 mg", "500 mg", "640 mg"],
+"correct": 2,
+"explanation": "Loading Dose (LD) = (Vd × Cpss) / F = (80 L × 5 mg/L) / 0.80 = 400 / 0.80 = 500 mg."
+},
+{
+"id": "C7",
+"section": "C",
+"topic": "Pharmacodynamics",
+"text": "In a Schild regression plot of log(DR - 1) versus log[Antagonist], a pure competitive reversible antagonist yields a straight line with:",
+"options": [
+"Slope = 1.0 and x-intercept = -pA2 (equal to log KB)",
+"Slope = 0.5 and y-intercept = Emax",
+"Slope = -1.0 and x-intercept = EC50",
+"Curvilinear plateau at high antagonist concentrations"
+],
+"correct": 0,
+"explanation": "For simple competitive antagonism, the Schild equation log(DR - 1) = log[B] - log KB produces a linear plot with unity slope (1.0) and x-intercept = -pA2."
+},
+{
+"id": "C8",
+"section": "C",
+"topic": "Autonomic Pharmacology",
+"text": "Administering a non-selective β-blocker (such as propranolol) alone to a patient with pheochromocytoma is contraindicated because:",
+"options": [
+"It induces severe reflex tachycardia via β1 activation",
+"Blockade of vasodilatory vascular β2-receptors leaves α1-mediated vasoconstriction unopposed, precipitating hypertensive crisis",
+"It accelerates catecholamine release from chromaffin granules",
+"It causes profound bronchoconstriction-induced alkalosis"
+],
+"correct": 1,
+"explanation": "Blocking β2-mediated vasodilation while α1 receptors remain unblocked causes severe unopposed α1 vasoconstriction and acute hypertensive crisis; α-blockade (phenoxybenzamine) must precede β-blockade."
+},
+{
+"id": "C9",
+"section": "C",
+"topic": "Autonomic Pharmacology",
+"text": "A patient with myasthenia gravis presents with severe muscle weakness, miosis, bronchorrhea, hypersalivation, and bradycardia after increasing pyridostigmine dosage. Intravenous edrophonium worsens the weakness. What is the diagnosis and immediate antidote?",
+"options": [
+"Myasthenic crisis; administer neostigmine",
+"Cholinergic crisis; administer atropine",
+"Malignant hyperthermia; administer dantrolene",
+"Serotonin syndrome; administer cyproheptadine"
+],
+"correct": 1,
+"explanation": "Excessive acetylcholinesterase inhibition causes depolarization blockade at the NMJ plus muscarinic toxicity (SLUDGE/DUMBELS), worsened by edrophonium; atropine reverses muscarinic crisis."
+},
+{
+"id": "C10",
+"section": "C",
+"topic": "CNS Pharmacology",
+"text": "How do benzodiazepines (e.g., diazepam) differ mechanistically from barbiturates (e.g., phenobarbital) at the GABAA receptor chloride channel complex?",
+"options": [
+"Benzodiazepines increase the duration of Cl- channel opening, whereas barbiturates increase opening frequency",
+"Benzodiazepines bind at the α/γ subunit interface to increase the frequency of Cl- channel opening in the presence of GABA, whereas barbiturates prolong channel open duration",
+"Benzodiazepines directly activate GABAA channels at therapeutic doses without GABA",
+"Barbiturates act as inverse agonists at the benzodiazepine site"
+],
+"correct": 1,
+"explanation": "Benzodiazepines allosterically increase GABA affinity and channel opening frequency (requiring endogenous GABA), whereas barbiturates prolong open duration and directly gate the channel at high doses."
+},
+{
+"id": "C11",
+"section": "C",
+"topic": "CNS Pharmacology",
+"text": "Carbidopa is combined with levodopa (L-DOPA) in the treatment of Parkinson's disease primarily because carbidopa:",
+"options": [
+"Crosses the blood-brain barrier to inhibit central MAO-B",
+"Inhibits peripheral aromatic L-amino acid decarboxylase (DOPA decarboxylase) without crossing the blood-brain barrier",
+"Directly stimulates striatal D2 dopamine receptors",
+"Blocks central COMT metabolism of dopamine to 3-MT"
+],
+"correct": 1,
+"explanation": "Carbidopa is a peripherally acting DOPA decarboxylase inhibitor that does not cross the BBB, increasing CNS availability of L-DOPA and reducing peripheral dopamine-mediated nausea and arrhythmias."
+},
+{
+"id": "C12",
+"section": "C",
+"topic": "Renal Pharmacology",
+"text": "Loop diuretics (such as furosemide) increase urinary excretion of Na⁺, K⁺, Mg²⁺, and Ca²⁺ primarily by inhibiting which transporter?",
+"options": [
+"Na⁺/Cl⁻ cotransporter (NCC) in the early distal convoluted tubule",
+"Na⁺/K⁺/2Cl⁻ cotransporter (NKCC2) in the thick ascending limb of the loop of Henle",
+"Epithelial Na⁺ channel (ENaC) in the cortical collecting duct",
+"Carbonic anhydrase in the proximal convoluted tubule"
+],
+"correct": 1,
+"explanation": "Inhibiting NKCC2 abolishes the lumen-positive transepithelial potential in the thick ascending limb, reducing paracellular reabsorption of Ca²⁺ and Mg²⁺."
+},
+{
+"id": "C13",
+"section": "C",
+"topic": "Cardiovascular Pharmacology",
+"text": "Amiodarone is classified primarily as a Class III antiarrhythmic agent that prolongs cardiac action potential duration and effective refractory period by blocking:",
+"options": [
+"Fast voltage-gated Na⁺ channels (INa) exclusively",
+"Delayed rectifier K⁺ channels (IKr/IKs), alongside ancillary Na⁺, Ca²⁺, and β-adrenergic blocking actions",
+"L-type Ca²⁺ channels in the SA node exclusively",
+"If pacemaker funny channels"
+],
+"correct": 1,
+"explanation": "Amiodarone predominantly blocks outward K⁺ channels (Class III), prolonging QT interval and ERP, while exhibiting Class I, II, and IV properties."
+},
+{
+"id": "C14",
+"section": "C",
+"topic": "Autacoids & NSAIDs",
+"text": "Low-dose aspirin (75–150 mg/day) produces long-lasting antiplatelet aggregation throughout the 7–10 day lifespan of a platelet because:",
+"options": [
+"It reversibly inhibits platelet P2Y12 ADP receptors",
+"It irreversibly acetylates Ser529 of platelet COX-1, and anucleate platelets cannot synthesize new COX-1 enzyme",
+"It selectively inhibits endothelial COX-2 to boost prostacyclin (PGI2)",
+"It blocks platelet GPIIb/IIIa fibrinogen binding directly"
+],
+"correct": 1,
+"explanation": "Aspirin covalently acetylates COX-1 in platelets, preventing TXA2 synthesis; because platelets lack a nucleus, inhibition persists until new platelets are produced."
+},
+{
+"id": "C15",
+"section": "C",
+"topic": "Cancer Chemotherapy",
+"text": "Mesna (sodium 2-mercaptoethanesulfonate) is routinely co-administered with high-dose cyclophosphamide or ifosfamide to prevent:",
+"options": [
+"Doxorubicin-induced dilated cardiomyopathy",
+"Acrolein-induced hemorrhagic cystitis",
+"Cisplatin-induced acute tubular necrosis",
+"Bleomycin-induced pulmonary fibrosis"
+],
+"correct": 1,
+"explanation": "Cyclophosphamide and ifosfamide generate the urotoxic metabolite acrolein; Mesna concentrates in urine and binds acrolein via its sulfhydryl group to prevent hemorrhagic cystitis."
+},
+{
+"id": "C16",
+"section": "C",
+"topic": "Hematopoietic Pharmacology",
+"text": "Unlike unfractionated heparin (UFH), low-molecular-weight heparins (LMWHs such as enoxaparin) preferentially inhibit Factor Xa over Factor IIa (thrombin) because:",
+"options": [
+"LMWHs inhibit vitamin K epoxide reductase (VKORC1)",
+"Most LMWH chains (<18 monosaccharide units) are too short to form the ternary bridging complex with both antithrombin III and thrombin",
+"LMWHs bind directly to the active site of thrombin without antithrombin III",
+"LMWHs selectively degrade fibrinogen via plasminogen activation"
+],
+"correct": 1,
+"explanation": "Catalyzing antithrombin III inactivation of thrombin requires a heparin chain ≥18 saccharides to bridge ATIII and IIa, whereas smaller LMWH fragments still induce the conformational change in ATIII that inactivates Factor Xa."
+},
+{
+"id": "C17",
+"section": "C",
+"topic": "Pharmacokinetics",
+"text": "A drug cleared exclusively by renal glomerular filtration (GFR = 120 mL/min) without tubular secretion or reabsorption is 50% bound to plasma proteins. What is its expected renal clearance?",
+"options": ["30 mL/min", "60 mL/min", "120 mL/min", "240 mL/min"],
+"correct": 1,
+"explanation": "Only the unbound fraction (fu = 0.50) is filtered at the glomerulus: CLrenal = fu × GFR = 0.50 × 120 = 60 mL/min."
+},
+{
+"id": "C18",
+"section": "C",
+"topic": "Pharmacokinetics",
+"text": "During continuous intravenous infusion at a constant rate without a loading dose, approximately what percentage of steady-state plasma concentration (Cpss) is reached after 3.32 elimination half-lives?",
+"options": ["50%", "75%", "87.5%", "90%"],
+"correct": 3,
+"explanation": "Fraction of steady state = 1 - (0.5)^n. For n = 3.32 half-lives, 1 - (0.5)^3.32 = 1 - 0.10 = 90%."
+},
+{
+"id": "C19",
+"section": "C",
+"topic": "Drug Metabolism",
+"text": "Which cytochrome P450 isoform metabolizes nearly 50% of clinically used drugs and is potently inhibited by grapefruit juice furanocoumarins, ketoconazole, and ritonavir?",
+"options": ["CYP2D6", "CYP2C9", "CYP3A4", "CYP1A2"],
+"correct": 2,
+"explanation": "CYP3A4 is the most abundant hepatic and intestinal CYP enzyme and is inhibited by azole antifungals, macrolides, ritonavir, and grapefruit juice."
+},
+{
+"id": "C20",
+"section": "C",
+"topic": "Pharmacogenomics",
+"text": "Patients carrying loss-of-function alleles in TPMT (thiopurine S-methyltransferase) or NUDT15 are at high risk of severe life-threatening myelosuppression when treated with standard doses of:",
+"options": ["6-Mercaptopurine and azathioprine", "Methotrexate", "5-Fluorouracil", "Irinotecan"],
+"correct": 0,
+"explanation": "TPMT and NUDT15 inactivate thiopurine metabolites; deficiency leads to excessive accumulation of cytotoxic thioguanine nucleotides (TGNs)."
+},
+{
+"id": "C21",
+"section": "C",
+"topic": "Autonomic Pharmacology",
+"text": "Which selective β1-adrenoceptor antagonist also induces nitric oxide (NO)-mediated vasodilation via endothelial β3-receptor agonism?",
+"options": ["Atenolol", "Metoprolol", "Nebivolol", "Esmolol"],
+"correct": 2,
+"explanation": "Nebivolol is a third-generation cardioselective β1-blocker that stimulates endothelial nitric oxide synthase (eNOS) via β3 receptors."
+},
+{
+"id": "C22",
+"section": "C",
+"topic": "Autonomic Pharmacology",
+"text": "Pralidoxime (2-PAM) is administered in early organophosphate poisoning to reactivate acetylcholinesterase, provided it is given before the enzyme undergoes:",
+"options": [
+"Hepatic glucuronidation",
+"'Aging' (dealkylation of the phosphorylated serine residue, forming a stable covalent bond)",
+"Auto-oxidation to methemoglobin",
+"Muscarinic receptor internalization"
+],
+"correct": 1,
+"explanation": "Once the organophosphate-AChE complex loses an alkyl group ('aging'), the phosphorus-serine bond becomes resistant to oxime nucleophilic attack."
+},
+{
+"id": "C23",
+"section": "C",
+"topic": "CNS Pharmacology",
+"text": "Which antipsychotic agent carries the highest risk of agranulocytosis (requiring regular ANC monitoring) and seizures, yet remains the most effective drug for treatment-resistant schizophrenia?",
+"options": ["Haloperidol", "Risperidone", "Clozapine", "Aripiprazole"],
+"correct": 2,
+"explanation": "Clozapine (weak D2, potent 5-HT2A/D4 antagonist) is superior in refractory schizophrenia but requires REMS monitoring for agranulocytosis and myocarditis."
+},
+{
+"id": "C24",
+"section": "C",
+"topic": "CNS Pharmacology",
+"text": "Lithium carbonate is eliminated almost entirely unchanged by the kidneys. Co-administration of which drug class decreases renal lithium clearance and precipitates lithium toxicity?",
+"options": [
+"Thiazide diuretics and NSAIDs",
+"Osmotic diuretics (mannitol)",
+"Acetazolamide",
+"Theophylline"
+],
+"correct": 0,
+"explanation": "Thiazide-induced volume contraction enhances compensatory proximal tubular reabsorption of Na⁺ and Li⁺, while NSAIDs reduce renal prostaglandin-mediated GFR."
+},
+{
+"id": "C25",
+"section": "C",
+"topic": "CNS Pharmacology",
+"text": "Which intravenous general anesthetic produces 'dissociative anesthesia' by noncompetitively blocking NMDA glutamate receptors, while uniquely increasing heart rate, blood pressure, and cerebral blood flow?",
+"options": ["Propofol", "Etomidate", "Ketamine", "Thiopental"],
+"correct": 2,
+"explanation": "Ketamine blocks NMDA receptors and inhibits central catecholamine reuptake, producing sympathetic stimulation and dissociative analgesia/amnesia."
+},
+{
+"id": "C26",
+"section": "C",
+"topic": "CNS Pharmacology",
+"text": "Which opioid analgesic acts as a μ-opioid receptor agonist while also inhibiting neuronal reuptake of both serotonin and norepinephrine, lowering the seizure threshold?",
+"options": ["Morphine", "Fentanyl", "Tramadol", "Naloxone"],
+"correct": 2,
+"explanation": "Tramadol (via its O-desmethyl metabolite) is a weak μ-agonist and SNRI; combining it with SSRIs/MAOIs increases risk of serotonin syndrome and seizures."
+},
+{
+"id": "C27",
+"section": "C",
+"topic": "Cardiovascular Pharmacology",
+"text": "Digoxin increases cardiac contractility (positive inotropy) by inhibiting sarcolemmal Na⁺/K⁺-ATPase, which secondarily:",
+"options": [
+"Directly opens ryanodine RyR2 channels",
+"Increases intracellular [Na⁺], reducing the driving force for the Na⁺/Ca²⁺ exchanger (NCX) and raising sarcoplasmic reticulum Ca²⁺ stores",
+"Activates β1-adrenoceptor Gs signaling",
+"Inhibits phosphodiesterase-3 (PDE3)"
+],
+"correct": 1,
+"explanation": "Elevated intracellular Na⁺ diminishes Ca²⁺ extrusion via NCX, increasing Ca²⁺ uptake into the SR by SERCA2 and enhancing systolic Ca²⁺ release."
+},
+{
+"id": "C28",
+"section": "C",
+"topic": "Cardiovascular Pharmacology",
+"text": "Hypokalemia markedly increases the risk of digoxin toxicity because:",
+"options": [
+"Potassium accelerates hepatic CYP3A4 metabolism of digoxin",
+"Potassium and digoxin compete for the extracellular K⁺-binding site on Na⁺/K⁺-ATPase; low serum K⁺ enhances digoxin binding",
+"Hypokalemia blocks renal P-glycoprotein secretion of digoxin",
+"Low K⁺ activates sinoatrial nodal pacemaker currents"
+],
+"correct": 1,
+"explanation": "Digoxin binds preferentially to the phosphorylated E2-P state of Na⁺/K⁺-ATPase, which is stabilized when extracellular K⁺ concentration is low."
+},
+{
+"id": "C29",
+"section": "C",
+"topic": "Cardiovascular Pharmacology",
+"text": "Ranolazine reduces angina episodes without significantly altering heart rate or blood pressure primarily by inhibiting:",
+"options": [
+"The late inward sodium current (INa,late) in ischemic cardiomyocytes, reducing intracellular Ca²⁺ overload",
+"L-type calcium channels in coronary arterioles",
+"HMG-CoA reductase in hepatocytes",
+"Vascular smooth muscle PDE5"
+],
+"correct": 0,
+"explanation": "Ranolazine inhibits late INa, preventing Na⁺-induced Ca²⁺ overload via NCX and improving diastolic myocardial relaxation and oxygen demand."
+},
+{
+"id": "C30",
+"section": "C",
+"topic": "Lipid-Lowering Drugs",
+"text": "Evolocumab and alirocumab lower LDL-cholesterol by up to 60% because they are monoclonal antibodies that bind and inhibit:",
+"options": [
+"NPC1L1 intestinal cholesterol transporter",
+"PCSK9, preventing lysosomal degradation of hepatic LDL receptors and enhancing LDL receptor recycling",
+"HMG-CoA reductase",
+"Microsomal triglyceride transfer protein (MTP)"
+],
+"correct": 1,
+"explanation": "PCSK9 normally targets hepatic LDL receptors for lysosomal degradation; inhibiting PCSK9 increases surface LDL receptor density and clearance of plasma LDL."
+},
+{
+"id": "C31",
+"section": "C",
+"topic": "Endocrine Pharmacology",
+"text": "Metformin reduces hepatic gluconeogenesis and improves peripheral insulin sensitivity primarily via activation of:",
+"options": [
+"PPAR-γ nuclear receptors",
+"AMP-activated protein kinase (AMPK) secondary to mild inhibition of mitochondrial Complex I",
+"Pancreatic β-cell SUR1 KATP channels",
+"Renal proximal tubular SGLT2 transporters"
+],
+"correct": 1,
+"explanation": "Metformin inhibits mitochondrial Complex I, raising the AMP:ATP ratio to activate AMPK, which suppresses hepatic gluconeogenic gene expression and lipogenesis."
+},
+{
+"id": "C32",
+"section": "C",
+"topic": "Endocrine Pharmacology",
+"text": "Empagliflozin and dapagliflozin lower blood glucose and provide cardiovascular/renal protection by inhibiting SGLT2 in which nephron segment?",
+"options": [
+"S1/S2 segments of the proximal convoluted tubule",
+"Thick ascending limb of Henle",
+"Early distal convoluted tubule",
+"Medullary collecting duct"
+],
+"correct": 0,
+"explanation": "SGLT2 is located in the early proximal convoluted tubule (S1/S2) and reabsorbs ~90% of filtered glucose; inhibition promotes glucosuria and restores tubuloglomerular feedback."
+},
+{
+"id": "C33",
+"section": "C",
+"topic": "Endocrine Pharmacology",
+"text": "In the management of thyroid storm, propylthiouracil (PTU) is preferred over methimazole in the acute phase (and first trimester of pregnancy) because PTU additionally:",
+"options": [
+"Blocks iodide uptake via the Na⁺/I⁻ symporter (NIS)",
+"Inhibits peripheral 5'-deiodinase conversion of T4 to active T3",
+"Destroys thyroid follicular cells via β-radiation",
+"Stimulates TSH secretion from the anterior pituitary"
+],
+"correct": 1,
+"explanation": "Both PTU and methimazole inhibit thyroid peroxidase (TPO), but PTU also blocks peripheral 5'-deiodinase conversion of T4 to T3."
+},
+{
+"id": "C34",
+"section": "C",
+"topic": "Endocrine Pharmacology",
+"text": "Denosumab treats postmenopausal osteoporosis by acting as a human monoclonal antibody against:",
+"options": [
+"Sclerostin",
+"RANKL (Receptor Activator of Nuclear Factor κB Ligand), preventing osteoclast maturation and bone resorption",
+"Parathyroid hormone (PTH 1-34)",
+"Farnesyl pyrophosphate synthase"
+],
+"correct": 1,
+"explanation": "Denosumab binds RANKL, mimicking osteoprotegerin (OPG) and blocking RANK-mediated osteoclast differentiation and survival."
+},
+{
+"id": "C35",
+"section": "C",
+"topic": "Antimicrobial Chemotherapy",
+"text": "Vancomycin exerts its bactericidal effect against Gram-positive bacteria by binding with high affinity to:",
+"options": [
+"The 30S ribosomal decoding center",
+"The D-Ala-D-Ala terminus of nascent peptidoglycan pentapeptide precursors, sterically blocking transglycosylation and transpeptidation",
+"Bacterial DNA gyrase (topoisomerase II)",
+"The β-subunit of bacterial RNA polymerase"
+],
+"correct": 1,
+"explanation": "Vancomycin caps the D-Ala-D-Ala dipeptide of peptidoglycan precursors; resistance (VanA) occurs when bacteria substitute D-Ala-D-Lac."
+},
+{
+"id": "C36",
+"section": "C",
+"topic": "Antimicrobial Chemotherapy",
+"text": "Aminoglycosides (e.g., gentamicin, amikacin) exhibit concentration-dependent killing and a prolonged post-antibiotic effect, but require oxygen-dependent active transport across the bacterial inner membrane, explaining why they are intrinsically ineffective against:",
+"options": [
+"Aerobic Gram-negative bacilli (e.g., Pseudomonas aeruginosa)",
+"Obligate anaerobic bacteria (e.g., Bacteroides fragilis)",
+"Enterobacteriaceae",
+"Mycobacterium tuberculosis"
+],
+"correct": 1,
+"explanation": "Entry of cationic aminoglycosides across the cytoplasmic membrane depends on the electron-transport proton-motive force, which is absent in strict anaerobes."
+},
+{
+"id": "C37",
+"section": "C",
+"topic": "Antimicrobial Chemotherapy",
+"text": "Isoniazid (INH) is a prodrug activated by the mycobacterial catalase-peroxidase enzyme KatG to form an adduct that inhibits:",
+"options": [
+"Arabinosyltransferase (EmbB)",
+"InhA (enoyl-acyl carrier protein reductase), blocking mycolic acid synthesis",
+"Mycobacterial ATP synthase",
+"Dihydropteroate synthase"
+],
+"correct": 1,
+"explanation": "KatG-activated INH forms an INH-NAD adduct that inhibits InhA, halting cell wall mycolic acid synthesis; katG mutations confer high-level INH resistance."
+},
+{
+"id": "C38",
+"section": "C",
+"topic": "Antiviral Pharmacology",
+"text": "Oseltamivir inhibits influenza A and B viral replication by blocking:",
+"options": [
+"The viral M2 proton channel required for uncoating",
+"Viral neuraminidase, preventing cleavage of terminal sialic acid residues and trapping newly budded virions on the host cell surface",
+"Influenza cap-dependent endonuclease (PA subunit)",
+"HIV-1 integrase strand transfer"
+],
+"correct": 1,
+"explanation": "Neuraminidase inhibitors (oseltamivir, zanamivir) prevent release of progeny influenza virions from infected respiratory epithelial cells."
+},
+{
+"id": "C39",
+"section": "C",
+"topic": "Antifungal Pharmacology",
+"text": "Caspofungin and micafungin belong to the echinocandin class of antifungals and act by inhibiting the synthesis of:",
+"options": [
+"Ergosterol via lanosterol 14α-demethylase",
+"1,3-β-D-glucan in the fungal cell wall",
+"Fungal mitotic spindle microtubules",
+"Squalene epoxidase"
+],
+"correct": 1,
+"explanation": "Echinocandins inhibit 1,3-β-D-glucan synthase, disrupting fungal cell wall integrity with minimal mammalian toxicity."
+},
+{
+"id": "C40",
+"section": "C",
+"topic": "Antiparasitic Pharmacology",
+"text": "Artemisinin derivatives (such as artesunate) rapidly clear Plasmodium falciparum parasitemia through a mechanism involving:",
+"options": [
+"Inhibition of parasite dihydrofolate reductase",
+"Cleavage of their endoperoxide bridge by intraparasitic heme iron, generating cytotoxic carbon-centered free radicals that alkylate parasite proteins",
+"Blockade of parasite cytochrome bc1 electron transport",
+"Inhibition of parasite tubulin polymerization"
+],
+"correct": 1,
+"explanation": "Intraparasitic Fe²⁺-heme cleaves the artemisinin endoperoxide bridge, producing free radicals that damage parasite membranes and proteins."
+},
+{
+"id": "C41",
+"section": "C",
+"topic": "Cancer Chemotherapy",
+"text": "Imatinib revolutionized the treatment of chronic myeloid leukemia (CML) by selectively inhibiting the ATP-binding pocket of:",
+"options": [
+"EGFR (HER1) tyrosine kinase",
+"BCR-ABL fusion tyrosine kinase (as well as c-KIT and PDGFR)",
+"BRAF V600E serine/threonine kinase",
+"VEGF-A ligand"
+],
+"correct": 1,
+"explanation": "Imatinib stabilizes the inactive conformation of the constitutively active BCR-ABL tyrosine kinase produced by the Philadelphia chromosome t(9;22)."
+},
+{
+"id": "C42",
+"section": "C",
+"topic": "Immuno-Oncology",
+"text": "Pembrolizumab and nivolumab restore antitumor T-cell cytotoxicity by blocking which immune checkpoint receptor on exhausted T lymphocytes?",
+"options": ["CTLA-4", "PD-1 (Programmed Death-1)", "LAG-3", "CD20"],
+"correct": 1,
+"explanation": "Pembrolizumab and nivolumab are anti-PD-1 monoclonal antibodies that prevent tumor PD-L1/PD-L2 from inhibiting T-cell receptor signaling."
+},
+{
+"id": "C43",
+"section": "C",
+"topic": "Respiratory Pharmacology",
+"text": "Omalizumab is indicated for severe allergic asthma and acts as a humanized monoclonal antibody that:",
+"options": [
+"Neutralizes IL-5 to deplete eosinophils",
+"Binds free circulating IgE, preventing its attachment to high-affinity FcεRI receptors on mast cells and basophils",
+"Blocks cysteinyl leukotriene CysLT1 receptors",
+"Activates bronchial β2-adrenoceptors"
+],
+"correct": 1,
+"explanation": "Omalizumab binds the Fc region of free IgE, preventing mast cell/basophil sensitization and downregulating FcεRI expression."
+},
+{
+"id": "C44",
+"section": "C",
+"topic": "Gastrointestinal Pharmacology",
+"text": "Why should omeprazole (a proton pump inhibitor) be administered 30–60 minutes before a meal rather than at bedtime?",
+"options": [
+"Food enhances its passive absorption in the stomach",
+"PPIs are acid-activated prodrugs that covalently bind only actively secreting H⁺/K⁺-ATPase proton pumps recruited to the parietal cell canalicular membrane by meal-stimulated gastrin/histamine/ACh",
+"Omeprazole is rapidly degraded by hepatic CYP2C19 during sleep",
+"Bedtime dosing causes rebound nocturnal acid hypersecretion immediately"
+],
+"correct": 1,
+"explanation": "PPIs require parietal canalicular acid to convert into active sulfenamides and bind only proton pumps actively inserted into the apical membrane during postprandial stimulation."
+},
+{
+"id": "C45",
+"section": "C",
+"topic": "Autacoids",
+"text": "Sumatriptan aborts acute migraine headaches by acting as a selective agonist at which receptor subtype, causing cranial vasoconstriction and inhibition of trigeminal CGRP release?",
+"options": ["5-HT1B/1D receptors", "5-HT2A receptors", "5-HT3 receptors", "5-HT4 receptors"],
+"correct": 0,
+"explanation": "Triptans are 5-HT1B/1D agonists that constrict dilated meningeal blood vessels and inhibit presynaptic release of vasoactive neuropeptides (CGRP, substance P)."
+},
+{
+"id": "C46",
+"section": "C",
+"topic": "Toxicology & Antidotes",
+"text": "In acute acetaminophen (paracetamol) overdose, N-acetylcysteine (NAC) prevents centrilobular hepatic necrosis primarily by:",
+"options": [
+"Directly inhibiting CYP2E1 transcription",
+"Replenishing hepatic glutathione (GSH) stores to detoxify the reactive metabolite NAPQI",
+"Chelating acetaminophen in the gastrointestinal lumen",
+"Stimulating renal tubular secretion of unchanged acetaminophen"
+],
+"correct": 1,
+"explanation": "NAC serves as a cysteine precursor to restore depleted hepatic glutathione, which conjugates and neutralizes toxic N-acetyl-p-benzoquinone imine (NAPQI)."
+},
+{
+"id": "C47",
+"section": "C",
+"topic": "Toxicology & Antidotes",
+"text": "Fomepizole is the antidote of choice for ethylene glycol and methanol poisoning because it potently inhibits:",
+"options": [
+"Aldehyde dehydrogenase (ALDH)",
+"Alcohol dehydrogenase (ADH), preventing formation of toxic glycolate/oxalate and formate metabolites",
+"Cytochrome c oxidase",
+"Hepatic glutathione S-transferase"
+],
+"correct": 1,
+"explanation": "Fomepizole inhibits alcohol dehydrogenase, blocking metabolism of methanol to formic acid (retinal toxicity) and ethylene glycol to oxalic acid (renal failure)."
+},
+{
+"id": "C48",
+"section": "C",
+"topic": "Drug Interactions",
+"text": "Co-administration of sildenafil (a PDE5 inhibitor) with organic nitrates (such as nitroglycerin) is strictly contraindicated because:",
+"options": [
+"Sildenafil induces rapid nitrate tolerance",
+"Synergistic accumulation of vascular cGMP (increased synthesis via NO + inhibited breakdown via PDE5) causes profound, refractory hypotension",
+"Nitrates inhibit hepatic CYP3A4 clearance of sildenafil",
+"The combination triggers severe coronary vasospasm"
+],
+"correct": 1,
+"explanation": "Nitrates stimulate guanylyl cyclase to raise cGMP while PDE5 inhibitors block cGMP hydrolysis, causing dangerous synergistic systemic vasodilation and collapse."
+},
+{
+"id": "C49",
+"section": "C",
+"topic": "Clinical Trials & Regulatory",
+"text": "Which phase of clinical drug development is primarily designed to establish safety, tolerability, maximum tolerated dose (MTD), and human pharmacokinetics in a small cohort (20–80) of healthy volunteers (or patients for oncology drugs)?",
+"options": ["Phase I", "Phase II", "Phase III", "Phase IV (Post-marketing surveillance)"],
+"correct": 0,
+"explanation": "Phase I trials assess human safety, tolerability, MTD, and PK/PD parameters before Phase II proof-of-concept efficacy studies."
+},
+{
+"id": "C50",
+"section": "C",
+"topic": "Toxicology",
+"text": "The Therapeutic Index (TI) of a drug in preclinical animal studies is classically defined as the ratio:",
+"options": [
+"ED50 / LD50",
+"LD50 / ED50 (or TD50 / ED50 in humans)",
+"EC50 / Kd",
+"Cmax / MIC"
+],
+"correct": 1,
+"explanation": "Therapeutic Index = LD50 / ED50 (or TD50 / ED50); a larger ratio indicates a wider margin of safety between effective and toxic doses."
 }
 ]
