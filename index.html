@@ -765,24 +765,31 @@
     // =========================================================================
     function sanitizeRawJsonString(raw) {
       let cleaned = raw.trim();
-      // Remove accidental markdown bracket/underscore escapes outside or inside strings
-      cleaned = cleaned.replace(/\\\[/g, "[").replace(/\\\]/g, "]");
-      // Auto-escape single backslashes inside JSON strings that aren't valid JSON escapes (\", \\, \/, \b, \f, \n, \r, \t, \uXXXX)
-      cleaned = cleaned.replace(/\\(?!["\\/bfnrtu])/g, "\\\\");
+      // Remove accidental markdown escapes for brackets, underscores, or percent signs
+      cleaned = cleaned.replace(/\\+\[/g, "[").replace(/\\+\]/g, "]");
+      cleaned = cleaned.replace(/\\+%/g, "%").replace(/\\+_/g, "_");
+      // Normalize double-escaped LaTeX/invalid escapes (e.g., \\% or \\alpha -> safe)
+      // Replace any backslash NOT followed by a valid JSON escape char (", \, /, b, f, n, r, t, uXXXX)
+      cleaned = cleaned.replace(/\\(?!["\\/bfnrtu])/g, "");
       return cleaned;
     }
 
     function parseQuestionsFromRawContent(rawContent, defaultTitle) {
-      const sanitized = sanitizeRawJsonString(rawContent);
-      const jsonData = JSON.parse(sanitized);
-      let rawItems = [];
+      let jsonData;
+      try {
+        jsonData = JSON.parse(rawContent.trim());
+      } catch {
+        const sanitized = sanitizeRawJsonString(rawContent);
+        jsonData = JSON.parse(sanitized);
+      }
 
+      let rawItems = [];
       if (Array.isArray(jsonData)) {
         rawItems = jsonData;
       } else if (jsonData && Array.isArray(jsonData.questions)) {
         rawItems = jsonData.questions;
       } else {
-        throw new Error(`Invalid JSON structure in ${defaultTitle}.`);
+        throw new Error(`Invalid JSON structure in ${defaultTitle}. Expected an array of questions.`);
       }
 
       if (!rawItems.length) {
@@ -803,8 +810,12 @@
       }
 
       const options = Array.isArray(item.options)
-        ? item.options.map(o => String(o).trim())
+        ? item.options.map(o => String(o).trim()).filter(Boolean)
         : [item.option_a, item.option_b, item.option_c, item.option_d].map(o => String(o || "").trim()).filter(Boolean);
+
+      if (options.length < 2) {
+        throw new Error(`Question #${idx + 1} must have at least 2 options.`);
+      }
 
       let correctIdx = 0;
       const corrRaw = String(item.correct ?? "0").trim().toUpperCase();
@@ -1021,8 +1032,9 @@
 
     function renderCurrentQuestion() {
       const q = examQuestions[currentQuestionIndex];
+      if (!q) return;
       const st = questionStates[currentQuestionIndex];
-      const optionLetters = ["A", "B", "C", "D"];
+      const optionLetters = ["A", "B", "C", "D", "E"];
 
       // Section-relative numbering
       const sectionIndices = examQuestions
@@ -1133,7 +1145,7 @@
         B: "Section B — Biomedical Sciences",
         C: "Section C — Pharmacology"
       };
-      document.getElementById("paletteSectionTitle").textContent = secTitles[q.section];
+      document.getElementById("paletteSectionTitle").textContent = secTitles[q.section] || `Section ${q.section}`;
       document.getElementById("questionScrollArea").scrollTop = 0;
 
       if (window.MathJax && MathJax.typesetPromise) {
