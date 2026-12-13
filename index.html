@@ -836,11 +836,22 @@
         id: String(item.id || `${section}${idx + 1}`),
         section,
         topic,
-        text,
-        options,
+        text: repairBrokenMathStrings(text),
+        options: options.map(o => repairBrokenMathStrings(o)),
         correct: correctIdx,
-        explanation
+        explanation: repairBrokenMathStrings(explanation)
       };
+    }
+
+    function repairBrokenMathStrings(str) {
+      return str
+        // Fix JSON control chars created when \beta or \text were single-escaped in JSON
+        .replace(/\$\x08eta\$/g, "β")
+        .replace(/\x08eta/g, "β")
+        .replace(/\$\t(?:ext)?\{([^}]+)\}(_[0-9]+)?\$/g, "$1$2")
+        .replace(/\t(?:ext)?\{([^}]+)\}/g, "$1")
+        // Strip empty $ $ blocks that cause MathJax "Math input error"
+        .replace(/\$\s*\$/g, "");
     }
 
     function triggerTextFileDownload(content, filename, mimeType) {
