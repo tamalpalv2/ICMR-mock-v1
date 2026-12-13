@@ -763,9 +763,18 @@
     // =========================================================================
     // 3. QUESTION NORMALIZER & FILE DOWNLOAD HELPER
     // =========================================================================
+    function sanitizeRawJsonString(raw) {
+      let cleaned = raw.trim();
+      // Remove accidental markdown bracket/underscore escapes outside or inside strings
+      cleaned = cleaned.replace(/\\\[/g, "[").replace(/\\\]/g, "]");
+      // Auto-escape single backslashes inside JSON strings that aren't valid JSON escapes (\", \\, \/, \b, \f, \n, \r, \t, \uXXXX)
+      cleaned = cleaned.replace(/\\(?!["\\/bfnrtu])/g, "\\\\");
+      return cleaned;
+    }
+
     function parseQuestionsFromRawContent(rawContent, defaultTitle) {
-      const trimmed = rawContent.trim();
-      const jsonData = JSON.parse(trimmed);
+      const sanitized = sanitizeRawJsonString(rawContent);
+      const jsonData = JSON.parse(sanitized);
       let rawItems = [];
 
       if (Array.isArray(jsonData)) {
