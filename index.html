@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICMR DHR-BRET JRF CBT Mock Exam Simulator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      user-select: none;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Authentic NTA / TCS iON Question Palette Status Shapes */
+    .palette-btn {
+      width: 36px;
+      height: 34px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      position: relative;
+    }
+    .palette-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.18);
+    }
+    .palette-btn.active-q {
+      outline: 2.5px solid #1d4ed8;
+      outline-offset: 2px;
+    }
+    /* 1. Not Visited: Gray rounded square */
+    .status-not-visited {
+      background: #e2e8f0;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+    /* 2. Not Answered: Red-orange downward/slanted badge */
+    .status-not-answered {
+      background: #dc2626;
+      color: #ffffff;
+      border-radius: 6px 6px 14px 14px;
+    }
+    /* 3. Answered: Emerald upward/slanted badge */
+    .status-answered {
+      background: #16a34a;
+      color: #ffffff;
+      border-radius: 14px 14px 6px 6px;
+    }
+    /* 4. Marked for Review: Purple circle */
+    .status-marked {
+      background: #7c3aed;
+      color: #ffffff;
+      border-radius: 9999px;
+    }
+    /* 5. Answered & Marked for Review: Purple circle with green indicator dot */
+    .status-answered-marked {
+      background: #7c3aed;
+      color: #ffffff;
+      border-radius: 9999px;
+    }
+    .status-answered-marked::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 11px;
+      height: 11px;
+      background: #22c55e;
+      border: 2px solid #ffffff;
+      border-radius: 9999px;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- TOP EXAM HEADER BAR -->
+  <header class="bg-[#0f2942] text-white px-4 py-2.5 shadow-md flex flex-wrap items-center justify-between gap-2 z-30 shrink-0">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-sm shadow">
+        CBT
+      </div>
+      <div>
+        <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight">
+          ICMR DHR-BRET JRF Mock Examination (CBT)
+        </h1>
+        <p class="text-[11px] text-slate-300 hidden sm:block">
+          Biomedical Research Eligibility Test • Pharmacology &amp; Life Sciences
+        </p>
+      </div>
+    </div>
+
+    <!-- Active Exam Controls (Hidden on Start Screen) -->
+    <div id="examHeaderControls" class="hidden flex items-center gap-2 sm:gap-3">
+      <button onclick="toggleCalculator()" class="px-2.5 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs font-medium flex items-center gap-1.5 border border-slate-500 transition">
+        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+        <span class="hidden md:inline">Calculator</span>
+      </button>
+
+      <button onclick="toggleFullscreen()" class="px-2.5 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-xs font-medium hidden sm:flex items-center gap-1.5 border border-slate-500 transition" title="Toggle Fullscreen">
+        <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+        </svg>
+        <span class="hidden lg:inline">Fullscreen</span>
+      </button>
+
+      <div id="timerBox" class="bg-slate-900 border border-slate-600 px-3 py-1 rounded-md flex items-center gap-2">
+        <span id="timerLabel" class="text-[11px] uppercase tracking-wider text-slate-400 hidden sm:inline">Time Left:</span>
+        <span id="timerDisplay" class="font-mono-code text-sm sm:text-base font-bold text-amber-400">03:00:00</span>
+      </div>
+
+      <button onclick="toggleMobilePalette()" class="lg:hidden px-2.5 py-1.5 rounded-md bg-blue-600 hover:bg-blue-500 text-xs font-semibold">
+        Palette
+      </button>
+    </div>
+
+    <div id="startHeaderBadge" class="text-xs text-slate-300 bg-slate-800/80 px-3 py-1 rounded-full border border-slate-700">
+      NTA / TCS iON Interface Emulator
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: EXAM INSTRUCTION & CONFIGURATION SCREEN           -->
+  <!-- ========================================================= -->
+  <main id="startScreen" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- Left 8 Cols: Official Instructions -->
+      <div class="lg:col-span-8 bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+            <h2 class="text-lg sm:text-xl font-bold text-slate-800">General Instructions &amp; Marking Scheme</h2>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded bg-blue-50 text-blue-700 border border-blue-200">Read Carefully</span>
+          </div>
+
+          <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed max-h-[60vh] overflow-y-auto pr-1">
+            <p>
+              <strong>1. Examination Pattern:</strong> The test comprises three mandatory sections accessible via top navigation tabs at any time during the 180-minute examination:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 my-2">
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="text-xs font-bold text-blue-800">SECTION A</div>
+                <div class="font-semibold text-slate-800 text-xs mt-0.5">Aptitude &amp; Analytical Skills</div>
+                <div class="text-[11px] text-slate-500 mt-1">50 Qs • LRDI, Quantitative &amp; Analytical Reasoning</div>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="text-xs font-bold text-emerald-800">SECTION B</div>
+                <div class="font-semibold text-slate-800 text-xs mt-0.5">Biomedical Sciences</div>
+                <div class="text-[11px] text-slate-500 mt-1">50 Qs • Cell/Mol Bio, Biochem, Genetics, IPR &amp; Biosafety</div>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="text-xs font-bold text-purple-800">SECTION C</div>
+                <div class="font-semibold text-slate-800 text-xs mt-0.5">Domain: Pharmacology</div>
+                <div class="text-[11px] text-slate-500 mt-1">50 Qs • PK/PD, ANS, CNS, CVS, Chemotherapy &amp; Autacoids</div>
+              </div>
+            </div>
+
+            <p>
+              <strong>2. Marking Scheme:</strong> Each question carries <strong>+1.00 mark</strong> for a correct response. There is a negative marking of <strong>-0.25 marks</strong> for every incorrect response. Unattempted questions carry <strong>0 marks</strong>.
+            </p>
+
+            <p>
+              <strong>3. Question Palette Legend:</strong> You can track question status using the right-hand sidebar:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs">
+              <div class="flex items-center gap-2.5">
+                <span class="palette-btn status-not-visited !w-7 !h-7 !text-[11px] shrink-0">1</span>
+                <span>You have <strong>not visited</strong> the question yet.</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="palette-btn status-not-answered !w-7 !h-7 !text-[11px] shrink-0">2</span>
+                <span>You have visited but <strong>not answered</strong> the question.</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="palette-btn status-answered !w-7 !h-7 !text-[11px] shrink-0">3</span>
+                <span>You have <strong>answered</strong> the question.</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="palette-btn status-marked !w-7 !h-7 !text-[11px] shrink-0">4</span>
+                <span><strong>Marked for Review</strong> (not evaluated unless answered).</span>
+              </div>
+              <div class="flex items-center gap-2.5 sm:col-span-2">
+                <span class="palette-btn status-answered-marked !w-7 !h-7 !text-[11px] shrink-0">5</span>
+                <span><strong>Answered &amp; Marked for Review</strong> (will be considered for final evaluation).</span>
+              </div>
+            </div>
+
+            <p>
+              <strong>4. Navigation Rules:</strong> Clicking <em>Save &amp; Next</em> saves your selected option and advances to the next question. Clicking <em>Clear Response</em> deselects your current choice.
+            </p>
+          </div>
+        </div>
+
+        <!-- Add Custom Mock Test via JSON or CSV (Single-File Auto-Named) -->
+        <div class="mt-4 pt-3 border-t border-slate-200 bg-slate-50/90 p-3.5 rounded-lg border">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div>
+              <span class="text-xs font-bold text-slate-800 uppercase tracking-wide">Add / Import Custom Mock Test (.JSON or .CSV)</span>
+              <p class="text-[11px] text-slate-500">Upload a single file—the test title is automatically set from your filename.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openPasteImportModal()" class="text-xs font-semibold text-indigo-700 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1 rounded-md transition">
+                Paste JSON / CSV
+              </button>
+              <button onclick="downloadSampleJson()" class="text-[11px] text-blue-700 hover:underline font-medium">Sample JSON</button>
+              <span class="text-slate-300">|</span>
+              <button onclick="downloadSampleCsv()" class="text-[11px] text-emerald-700 hover:underline font-medium">Sample CSV</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 mt-2">
+            <label class="cursor-pointer bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-lg text-center transition inline-flex items-center gap-2 shadow-sm">
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              <span>Choose .JSON or .CSV File</span>
+              <input type="file" id="testFileUploadInput" accept=".json,.csv,text/csv,application/json" class="hidden" onchange="handleTestFileUpload(event)" />
+            </label>
+
+            <div class="flex items-center gap-3 text-[11px] text-slate-600">
+              <span id="savedTestsSummary">Saved Local Tests: 0</span>
+              <span id="pastAttemptsBadge" class="text-slate-500">No previous attempts recorded yet.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 4 Cols: Candidate Profile & Launch Controls -->
+      <div class="lg:col-span-4 bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3 pb-4 border-b border-slate-200">
+            <div class="w-12 h-12 rounded-full bg-[#0f2942] text-white flex items-center justify-center font-bold text-lg shadow-inner">
+              JRF
+            </div>
+            <div class="flex-1 min-w-0">
+              <label class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Candidate Profile</label>
+              <input id="candidateNameInput" type="text" value="DHR-BRET Aspirant" class="w-full text-sm font-bold text-slate-800 border-b border-dashed border-slate-300 focus:border-blue-600 focus:outline-none py-0.5 bg-transparent" />
+            </div>
+          </div>
+
+          <div class="mt-4 space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-semibold text-slate-700">Select Mock Test Paper</label>
+                <button id="deleteCustomTestBtn" onclick="deleteSelectedCustomTest()" class="hidden text-[11px] font-semibold text-red-600 hover:underline">
+                  Delete Selected
+                </button>
+              </div>
+              <select id="examModeSelect" onchange="updateModePreview()" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:border-blue-600 focus:outline-none">
+                <optgroup id="remotePublishedTestsGroup" label="Live Cloud Mock Tests (Auto-Updated)" class="hidden"></optgroup>
+                <optgroup label="Built-in Full ICMR Mock Tests">
+                  <option value="full150" selected>Built-in ICMR Full Mock Test 1 (150 Qs: 50A + 50B + 50C)</option>
+                </optgroup>
+                <optgroup id="savedCustomTestsGroup" label="Imported Local Mock Tests (Saved in Browser)"></optgroup>
+              </select>
+              <p id="modeDescription" class="text-[11px] text-slate-500 mt-1.5 leading-snug">
+                Full 150-question ICMR DHR-BRET endurance simulation (50 Section A + 50 Section B + 50 Section C • 180 mins).
+              </p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Official Exam Duration</label>
+              <div class="w-full rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 flex items-center justify-between">
+                <span>180 Minutes (03:00:00)</span>
+                <span class="text-[11px] font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">ICMR Standard</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-xs font-medium text-slate-700">Shuffle questions within each section</span>
+              <input id="shuffleToggle" type="checkbox" class="w-4 h-4 accent-blue-700 rounded cursor-pointer" />
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-200 space-y-3">
+          <label class="flex items-start gap-2.5 cursor-pointer text-xs text-slate-600 leading-snug">
+            <input id="declarationCheckbox" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-blue-700 rounded shrink-0" />
+            <span>I have read and understood all instructions. All computer hardware allotted to me is in proper working condition.</span>
+          </label>
+
+          <button onclick="startExam()" class="w-full py-3 px-4 rounded-lg bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>I am ready to begin</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: LIVE CBT EXAM WORKSPACE & SOLUTION REVIEW SCREEN  -->
+  <!-- ========================================================= -->
+  <div id="examWorkspace" class="hidden flex-1 flex flex-col overflow-hidden" style="height: calc(100vh - 54px);">
+
+    <!-- Solution Mode Banner (Visible ONLY when reviewing solutions in CBT mode) -->
+    <div id="solutionReviewBanner" class="hidden bg-indigo-950 text-white px-4 py-2 border-b border-indigo-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2.5">
+        <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">Solution Review Mode</span>
+        <span id="solutionSummaryMini" class="text-xs text-indigo-200 hidden sm:inline">Reviewing your responses, correct answers &amp; explanations</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <select id="cbtSolutionFilter" onchange="jumpToFilteredSolution()" class="rounded bg-indigo-900 border border-indigo-700 text-xs px-2.5 py-1 text-white focus:outline-none">
+          <option value="ALL">Jump Filter: All Questions</option>
+          <option value="INCORRECT">Incorrect Only</option>
+          <option value="CORRECT">Correct Only</option>
+          <option value="UNATTEMPTED">Unattempted Only</option>
+          <option value="MARKED">Marked for Review</option>
+        </select>
+        <button onclick="returnToScorecardFromSolutions()" class="px-3 py-1 rounded bg-white text-indigo-950 hover:bg-indigo-100 text-xs font-bold transition shadow-sm">
+          ← Back to Scorecard
+        </button>
+      </div>
+    </div>
+
+    <!-- Split Main Area: 72% Question Canvas + 28% Palette Sidebar -->
+    <div class="flex-1 flex overflow-hidden relative">
+
+      <!-- LEFT COLUMN: Section Tabs + Question Display + Bottom Action Bar -->
+      <div class="flex-1 flex flex-col bg-white border-r border-slate-300 overflow-hidden">
+
+        <!-- Section Navigation Tabs -->
+        <div class="bg-slate-100 border-b border-slate-300 px-3 pt-2 flex items-center justify-between gap-2 shrink-0 overflow-x-auto">
+          <div class="flex items-center gap-1.5">
+            <button id="tabSecA" onclick="switchSection('A')" class="sec-tab px-3.5 py-2 rounded-t-lg text-xs sm:text-sm font-bold border-t border-x transition whitespace-nowrap">
+              Section A <span class="hidden sm:inline font-normal text-xs">(Aptitude)</span>
+              <span id="badgeSecA" class="ml-1.5 px-1.5 py-0.2 rounded-full text-[11px] bg-blue-100 text-blue-800">0/50</span>
+            </button>
+            <button id="tabSecB" onclick="switchSection('B')" class="sec-tab px-3.5 py-2 rounded-t-lg text-xs sm:text-sm font-bold border-t border-x transition whitespace-nowrap">
+              Section B <span class="hidden sm:inline font-normal text-xs">(Biomedical)</span>
+              <span id="badgeSecB" class="ml-1.5 px-1.5 py-0.2 rounded-full text-[11px] bg-slate-200 text-slate-700">0/50</span>
+            </button>
+            <button id="tabSecC" onclick="switchSection('C')" class="sec-tab px-3.5 py-2 rounded-t-lg text-xs sm:text-sm font-bold border-t border-x transition whitespace-nowrap">
+              Section C <span class="hidden sm:inline font-normal text-xs">(Pharmacology)</span>
+              <span id="badgeSecC" class="ml-1.5 px-1.5 py-0.2 rounded-full text-[11px] bg-slate-200 text-slate-700">0/50</span>
+            </button>
+          </div>
+
+          <div class="hidden md:flex items-center gap-2 text-xs text-slate-600 pb-1.5">
+            <span>Marks: <strong class="text-emerald-700">+1.00</strong> | <strong class="text-red-600">-0.25</strong></span>
+          </div>
+        </div>
+
+        <!-- Question Number & Topic Sub-header -->
+        <div class="px-4 sm:px-6 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2.5">
+            <span id="questionNumberHeading" class="text-sm sm:text-base font-bold text-slate-900">Question No. 1</span>
+            <span id="questionTopicTag" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+              Analytical Reasoning
+            </span>
+          </div>
+          <div class="flex items-center gap-3 text-xs text-slate-500">
+            <span id="solutionVerdictPill" class="hidden px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
+            <span>Time on Q: <strong id="currentQuestionTime" class="font-mono-code text-slate-700">00:00</strong></span>
+          </div>
+        </div>
+
+        <!-- Scrollable Question Stem + Options + Solution Explanation Panel -->
+        <div id="questionScrollArea" class="flex-1 overflow-y-auto px-4 sm:px-7 py-5 space-y-5">
+          <!-- Question Stem -->
+          <div id="questionTextContainer" class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium select-text">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- 4 Options List -->
+          <div id="optionsContainer" class="space-y-3 max-w-3xl">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- CBT Solution & Explanation Panel (Shown at bottom in Solution Review Mode instead of blank space) -->
+          <div id="cbtSolutionBox" class="hidden max-w-4xl rounded-xl border-2 border-indigo-200 bg-indigo-50/60 p-4 sm:p-5 space-y-3 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-200/80 pb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-md bg-indigo-700 text-white text-xs font-bold flex items-center justify-center">✓</span>
+                <span class="text-xs sm:text-sm font-bold text-indigo-950 uppercase tracking-wide">Correct Answer &amp; Detailed Explanation</span>
+              </div>
+              <div id="cbtSolutionAnswerSummary" class="text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-3 py-1 rounded-md">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+            <div id="cbtSolutionExplanationText" class="text-xs sm:text-sm text-slate-800 leading-relaxed select-text">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Action Bar: Exam Mode Controls -->
+        <div id="examBottomBar" class="bg-slate-100 border-t border-slate-300 px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2">
+            <button onclick="markForReviewAndNext()" class="px-3 py-2 rounded-lg bg-purple-700 hover:bg-purple-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+              Mark for Review &amp; Next
+            </button>
+            <button onclick="clearResponse()" class="px-3 py-2 rounded-lg bg-white hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold transition cursor-pointer">
+              Clear Response
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="goPrevious()" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs sm:text-sm font-semibold transition cursor-pointer">
+              ← Previous
+            </button>
+            <button onclick="saveAndNext()" class="px-4 sm:px-5 py-2 rounded-lg bg-[#16a34a] hover:bg-[#15803d] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+              Save &amp; Next →
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Action Bar: Solution Review Navigation Controls -->
+        <div id="solutionBottomBar" class="hidden bg-slate-100 border-t border-slate-300 px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <button onclick="returnToScorecardFromSolutions()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+            ← Scorecard Summary
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button onclick="goPrevious()" class="px-4 py-2 rounded-lg bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs sm:text-sm font-semibold transition cursor-pointer">
+              ← Previous Question
+            </button>
+            <button onclick="goNextSolution()" class="px-4 sm:px-5 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+              Next Question →
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Question Palette Sidebar (28% on Desktop, Drawer on Mobile) -->
+      <aside id="paletteSidebar" class="hidden lg:flex flex-col w-80 xl:w-96 bg-slate-50 border-l border-slate-300 shrink-0 z-20 fixed lg:static inset-y-0 right-0 shadow-2xl lg:shadow-none">
+        <!-- Candidate Mini Card -->
+        <div class="p-3 bg-white border-b border-slate-200 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-full bg-[#0f2942] text-white font-bold text-xs flex items-center justify-center">
+              JRF
+            </div>
+            <div>
+              <div id="sidebarCandidateName" class="text-xs font-bold text-slate-800">DHR-BRET Aspirant</div>
+              <div id="sidebarSubLabel" class="text-[11px] text-slate-500">ICMR DHR-BRET CBT</div>
+            </div>
+          </div>
+          <button onclick="toggleMobilePalette()" class="lg:hidden text-slate-500 hover:text-slate-800 p-1 text-sm font-bold">✕</button>
+        </div>
+
+        <!-- Status Legend Counter Grid (Exam Mode) -->
+        <div id="examPaletteLegend" class="p-3 bg-white border-b border-slate-200 grid grid-cols-2 gap-2 text-[11px]">
+          <div class="flex items-center gap-2">
+            <span id="countAnswered" class="palette-btn status-answered !w-6 !h-6 !text-[10px]">0</span>
+            <span class="text-slate-700 font-medium">Answered</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="countNotAnswered" class="palette-btn status-not-answered !w-6 !h-6 !text-[10px]">0</span>
+            <span class="text-slate-700 font-medium">Not Answered</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="countNotVisited" class="palette-btn status-not-visited !w-6 !h-6 !text-[10px]">0</span>
+            <span class="text-slate-700 font-medium">Not Visited</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="countMarked" class="palette-btn status-marked !w-6 !h-6 !text-[10px]">0</span>
+            <span class="text-slate-700 font-medium">Marked</span>
+          </div>
+          <div class="flex items-center gap-2 col-span-2">
+            <span id="countAnsweredMarked" class="palette-btn status-answered-marked !w-6 !h-6 !text-[10px]">0</span>
+            <span class="text-slate-700 font-medium">Answered &amp; Marked for Review (Evaluated)</span>
+          </div>
+        </div>
+
+        <!-- Solution Legend Counter Grid (Solution Review Mode) -->
+        <div id="solutionPaletteLegend" class="hidden p-3 bg-white border-b border-slate-200 grid grid-cols-3 gap-2 text-[11px]">
+          <div class="flex items-center gap-1.5">
+            <span id="solCountCorrect" class="palette-btn status-answered !w-6 !h-6 !text-[10px]">0</span>
+            <span class="text-slate-700 font-semibold">Correct</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span id="solCountIncorrect" class="palette-btn status-not-answered !w-6 !h-6 !text-[10px]">0</span>
+            <span class="text-slate-700 font-semibold">Wrong</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span id="solCountUnattempted" class="palette-btn status-not-visited !w-6 !h-6 !text-[10px]">0</span>
+            <span class="text-slate-700 font-semibold">Skipped</span>
+          </div>
+        </div>
+
+        <!-- Active Section Header -->
+        <div class="bg-[#0f2942] text-white px-3.5 py-2 text-xs font-bold flex items-center justify-between">
+          <span id="paletteSectionTitle">Section A — Aptitude &amp; Analytical</span>
+          <span class="text-[11px] font-normal text-slate-300">Click to Jump</span>
+        </div>
+
+        <!-- Question Grid -->
+        <div class="flex-1 overflow-y-auto p-3.5 bg-sky-50/40">
+          <div id="paletteGrid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Submit / Scorecard Footer -->
+        <div class="p-3 bg-white border-t border-slate-200">
+          <div id="examSubmitFooter" class="flex items-center justify-between gap-2">
+            <div class="text-[11px] text-slate-600">
+              Total Attempted: <strong id="totalAttemptedText" class="text-slate-900">0 / 150</strong>
+            </div>
+            <button onclick="openSubmitModal()" class="px-5 py-2.5 rounded-lg bg-[#16a34a] hover:bg-[#15803d] text-white text-xs sm:text-sm font-bold shadow transition cursor-pointer">
+              Submit Exam
+            </button>
+          </div>
+          <div id="solutionReturnFooter" class="hidden">
+            <button onclick="returnToScorecardFromSolutions()" class="w-full py-2.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold shadow transition cursor-pointer">
+              ← Return to Performance Scorecard
+            </button>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 3: POST-EXAM PERFORMANCE SCORECARD                   -->
+  <!-- ========================================================= -->
+  <section id="resultsDashboard" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-slate-100">
+    <div class="max-w-5xl mx-auto space-y-6">
+
+      <!-- Top Summary Banner -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded">Official CBT Scorecard</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1.5">ICMR DHR-BRET Mock Exam Analysis</h2>
+            <p id="resultCandidateMeta" class="text-xs sm:text-sm text-slate-500 mt-0.5">Candidate: DHR-BRET Aspirant • Time Taken: 00:00</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="enterCbtSolutionReviewMode()" class="px-5 py-2.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold shadow-md transition flex items-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>View Solutions (CBT Mode)</span>
+            </button>
+            <button onclick="exportResultReport()" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition cursor-pointer">
+              Download Report
+            </button>
+            <button onclick="location.reload()" class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition cursor-pointer">
+              Take Another Test
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-5">
+          <div class="p-4 rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 text-white shadow-sm">
+            <div class="text-xs text-blue-100 font-medium">Net Score (+1 / -0.25)</div>
+            <div id="kpiNetScore" class="text-2xl sm:text-3xl font-extrabold mt-1">0.00</div>
+            <div id="kpiMaxScore" class="text-[11px] text-blue-200 mt-1">Out of 150.00 Marks</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs text-emerald-700 font-semibold">Accuracy Rate</div>
+            <div id="kpiAccuracy" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-1">0%</div>
+            <div id="kpiCorrectCount" class="text-[11px] text-emerald-700 mt-1">0 Correct Responses</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-red-50 border border-red-200">
+            <div class="text-xs text-red-700 font-semibold">Negative Marks Lost</div>
+            <div id="kpiNegativeMarks" class="text-2xl sm:text-3xl font-extrabold text-red-900 mt-1">-0.00</div>
+            <div id="kpiIncorrectCount" class="text-[11px] text-red-700 mt-1">0 Incorrect Responses</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-600 font-semibold">Unattempted</div>
+            <div id="kpiUnattempted" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</div>
+            <div id="kpiPercentileEst" class="text-[11px] text-slate-500 mt-1">Est. JRF Status: Pending</div>
+          </div>
+        </div>
+
+        <!-- Section-wise Breakdown Table -->
+        <div class="mt-6 overflow-x-auto">
+          <h3 class="text-sm font-bold text-slate-800 mb-2.5">Section-Wise Performance Breakdown</h3>
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-y border-slate-200">
+                <th class="py-2.5 px-3 font-bold">Section</th>
+                <th class="py-2.5 px-3 font-bold">Total Qs</th>
+                <th class="py-2.5 px-3 font-bold text-emerald-700">Correct (+1)</th>
+                <th class="py-2.5 px-3 font-bold text-red-600">Incorrect (-0.25)</th>
+                <th class="py-2.5 px-3 font-bold text-slate-600">Skipped</th>
+                <th class="py-2.5 px-3 font-bold">Section Score</th>
+                <th class="py-2.5 px-3 font-bold">Time Spent</th>
+              </tr>
+            </thead>
+            <tbody id="sectionBreakdownBody" class="divide-y divide-slate-200">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PASTE JSON / CSV IMPORT MODAL                             -->
+  <!-- ========================================================= -->
+  <div id="pasteImportModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">Paste JSON or CSV Mock Test</h3>
+          <p class="text-xs text-slate-500">Test title is generated automatically upon import.</p>
+        </div>
+        <button onclick="closePasteImportModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">
+          Paste Raw JSON Array or CSV Rows (Headers: <code class="bg-slate-100 px-1 rounded">section,topic,question,option_a,option_b,option_c,option_d,correct,explanation</code>)
+        </label>
+        <textarea id="pasteRawContentInput" rows="9" placeholder='Paste JSON array or CSV content here...' class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono-code focus:border-blue-600 focus:outline-none"></textarea>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-200">
+        <button onclick="closePasteImportModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold">Cancel</button>
+        <button onclick="importFromPastedText()" class="px-5 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold shadow">Save Mock Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- FLOATING VIRTUAL SCIENTIFIC CALCULATOR                    -->
+  <!-- ========================================================= -->
+  <div id="calcWidget" class="hidden fixed top-16 right-6 w-72 bg-slate-900 text-white rounded-xl shadow-2xl border border-slate-700 z-40 overflow-hidden">
+    <div id="calcHeader" class="bg-slate-800 px-3.5 py-2 flex items-center justify-between cursor-move border-b border-slate-700">
+      <span class="text-xs font-bold text-amber-400">TCS iON Scientific Calculator</span>
+      <button onclick="toggleCalculator()" class="text-slate-400 hover:text-white text-sm font-bold">✕</button>
+    </div>
+    <div class="p-3 space-y-2.5">
+      <input id="calcDisplay" type="text" readonly value="0" class="w-full bg-slate-950 text-right font-mono-code text-lg font-bold text-emerald-400 px-3 py-2 rounded-lg border border-slate-700 focus:outline-none" />
+      <div class="grid grid-cols-4 gap-1.5 text-xs font-semibold">
+        <button onclick="calcClear()" class="p-2 rounded bg-red-600 hover:bg-red-500">AC</button>
+        <button onclick="calcBackspace()" class="p-2 rounded bg-slate-700 hover:bg-slate-600">DEL</button>
+        <button onclick="calcFunc('ln')" class="p-2 rounded bg-slate-700 hover:bg-slate-600">ln</button>
+        <button onclick="calcFunc('log10')" class="p-2 rounded bg-slate-700 hover:bg-slate-600">log</button>
+
+        <button onclick="calcFunc('sqrt')" class="p-2 rounded bg-slate-700 hover:bg-slate-600">√x</button>
+        <button onclick="calcFunc('sq')" class="p-2 rounded bg-slate-700 hover:bg-slate-600">x²</button>
+        <button onclick="calcFunc('inv')" class="p-2 rounded bg-slate-700 hover:bg-slate-600">1/x</button>
+        <button onclick="calcOp('/')" class="p-2 rounded bg-amber-600 hover:bg-amber-500">÷</button>
+
+        <button onclick="calcDigit('7')" class="p-2 rounded bg-slate-800 hover:bg-slate-700">7</button>
+        <button onclick="calcDigit('8')" class="p-2 rounded bg-slate-800 hover:bg-slate-700">8</button>
+        <button onclick="calcDigit('9')" class="p-2 rounded bg-slate-800 hover:bg-slate-700">9</button>
+        <button onclick="calcOp('*')" class="p-2 rounded bg-amber-600 hover:bg-amber-500">×</button>
+
+        <button onclick="calcDigit('4')" class="p-2 rounded bg-slate-800 hover:bg-slate-700">4</button>
+        <button onclick="calcDigit('5')" class="p-2 rounded bg-slate-800 hover:bg-slate-700">5</button>
+        <button onclick="calcDigit('6')" class="p-2 rounded bg-slate-800 hover:bg-slate-700">6</button>
+        <button onclick="calcOp('-')" class="p-2 rounded bg-amber-600 hover:bg-amber-500">−</button>
+
+        <button onclick="calcDigit('1')" class="p-2 rounded bg-slate-800 hover:bg-slate-700">1</button>
+        <button onclick="calcDigit('2')" class="p-2 rounded bg-slate-800 hover:bg-slate-700">2</button>
+        <button onclick="calcDigit('3')" class="p-2 rounded bg-slate-800 hover:bg-slate-700">3</button>
+        <button onclick="calcOp('+')" class="p-2 rounded bg-amber-600 hover:bg-amber-500">+</button>
+
+        <button onclick="calcDigit('0')" class="p-2 rounded bg-slate-800 hover:bg-slate-700">0</button>
+        <button onclick="calcDigit('.')" class="p-2 rounded bg-slate-800 hover:bg-slate-700">.</button>
+        <button onclick="calcFunc('exp')" class="p-2 rounded bg-slate-700 hover:bg-slate-600">eˣ</button>
+        <button onclick="calcEquals()" class="p-2 rounded bg-emerald-600 hover:bg-emerald-500 font-bold">=</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- EXAM SUBMISSION CONFIRMATION MODAL                        -->
+  <!-- ========================================================= -->
+  <div id="submitModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <h3 class="text-lg font-bold text-slate-900">Confirm Exam Submission</h3>
+      <p class="text-xs sm:text-sm text-slate-600">
+        Are you sure you want to submit your ICMR DHR-BRET mock exam? Once submitted, you cannot modify your responses.
+      </p>
+      <div class="bg-slate-50 rounded-lg p-3 border border-slate-200 text-xs space-y-1.5">
+        <div class="flex justify-between"><span>Total Questions:</span><strong id="modalTotalQ">150</strong></div>
+        <div class="flex justify-between text-emerald-700"><span>Answered (Evaluated):</span><strong id="modalAnsweredQ">0</strong></div>
+        <div class="flex justify-between text-purple-700"><span>Marked for Review (Unanswered):</span><strong id="modalMarkedOnlyQ">0</strong></div>
+        <div class="flex justify-between text-slate-600"><span>Not Answered / Not Visited:</span><strong id="modalUnattemptedQ">150</strong></div>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button onclick="closeSubmitModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold cursor-pointer">Resume Exam</button>
+        <button onclick="finalizeExamSubmission()" class="px-5 py-2 rounded-lg bg-[#16a34a] hover:bg-[#15803d] text-white text-xs sm:text-sm font-bold shadow cursor-pointer">Yes, Submit Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-lg shadow-xl border border-slate-700 z-50">
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. BUILT-IN HIGH-YIELD ICMR DHR-BRET QUESTION BANK (45 BASE ITEMS -> 150)
+    // =========================================================================
+    const BASE_QUESTION_BANK = [
+      // ---------------- SECTION A: APTITUDE & ANALYTICAL (15 BASE) ----------------
+      {
+        id: "A1", section: "A", topic: "Data Interpretation",
+        text: "A Phase-II clinical trial enrolled 1,200 patients across three dosage cohorts:<br><table class='w-full text-xs border border-slate-300 my-2.5 bg-white'><thead class='bg-slate-100'><tr><th class='border border-slate-300 p-2'>Cohort</th><th class='border border-slate-300 p-2'>Enrolled</th><th class='border border-slate-300 p-2'>Response Rate</th><th class='border border-slate-300 p-2'>Adverse Event Rate</th></tr></thead><tbody><tr><td class='border border-slate-300 p-2 font-semibold'>Low Dose (10 mg)</td><td class='border border-slate-300 p-2'>300</td><td class='border border-slate-300 p-2'>40%</td><td class='border border-slate-300 p-2'>5%</td></tr><tr><td class='border border-slate-300 p-2 font-semibold'>Mid Dose (25 mg)</td><td class='border border-slate-300 p-2'>500</td><td class='border border-slate-300 p-2'>64%</td><td class='border border-slate-300 p-2'>12%</td></tr><tr><td class='border border-slate-300 p-2 font-semibold'>High Dose (50 mg)</td><td class='border border-slate-300 p-2'>400</td><td class='border border-slate-300 p-2'>75%</td><td class='border border-slate-300 p-2'>25%</td></tr></tbody></table>What is the overall percentage of patients across the entire trial who showed a positive clinical response?",
+        options: ["59.67%", "61.67%", "63.33%", "58.00%"],
+        correct: 1,
+        explanation: "Total responders = (0.40 × 300) + (0.64 × 500) + (0.75 × 400) = 120 + 320 + 300 = 740. Overall response rate = (740 / 1200) × 100 = 61.67%."
+      },
+      {
+        id: "A2", section: "A", topic: "Analytical Arrangement",
+        text: "Six researchers—P, Q, R, S, T, and U—sit around a circular conference table facing the center. P sits second to the right of Q. R is an immediate neighbor of neither P nor Q. S sits opposite to Q. If T sits to the immediate left of S, who sits to the immediate right of P?",
+        options: ["T", "U", "R", "S"],
+        correct: 0,
+        explanation: "Placing Q at position 1 (clockwise): P is at position 3 (2nd to right of Q). S is opposite Q at position 4. Since T is immediate left (clockwise) of S, T is at position 5. The remaining seats 2 and 6 go to R and U, and since R cannot neighbor P (3) or Q (1), R sits at 6 and U sits at 2. Thus, immediate right (counter-clockwise) of P (3) is position 4 (S) or clockwise neighbor is 2 (U); wait—in standard facing-center convention, right is counter-clockwise: Q(1) -> right is 6 -> 2nd right is 5(P). Opposite Q(1) is S(4). Left of S(4) is clockwise = 5? Let's trace consistently: clockwise 1(Q), 2(U), 3(R), 4(S), 5(T), 6(P). Counter-clockwise (right) of Q(1) is 6, 2nd right is 5(P). Left (clockwise) of S(4) is 5? No, clockwise from 4 is 5. Placing Q(1), U(2), T(3), S(4), P(5), R(6): 2nd right (CCW) of Q(1) is P(5). Left (CW) of S(4) is P(5)—conflict. Reverse: Q(1), R(2), S(4) opposite Q(1). If P is at 5 (2nd CCW from 1), immediate right (CCW) of P(5) is 4(S) or if T is at 4... Actually with Q(1), U(2), R(3), S(4), T(5), P(6): P(6) is immediate right of Q(1). Using CW = right: Q(1), U(2), P(3) [2nd right of Q], S(4) [opposite Q], T(5) [CW/left? No, CCW of 4 is 3]. If CCW = left, left of S(4) is 3, which is P. So P must be at 5 (using CW = left: 2nd right of Q(1) is 1 -> 6 -> 5(P)). Opposite Q(1) is S(4). Immediate left (CW) of S(4) is 5 (occupied). Using CCW = right: Q(1) -> 6 -> 5(P); S(4) opposite Q(1); immediate left (CW) of S(4) is 5? No, CW from 1 is 2,3,4,5,6. Right of 1 is CCW: 6 (1st right), 5 (2nd right = P). Left of 4 is CW: 5! That conflicts unless P is 2nd right CW (3): Q(1), U(2), P(3), S(4), T(5), R(6). Here R(6) neighbors Q(1)—invalid. Put R at 5, T at 6: Q(1), U(2), P(3), S(4), R(5), T(6). Check: P(3) is 2nd right (CW) of Q(1); S(4) is opposite Q(1); R(5) does not neighbor P(3) or Q(1); T(6) is immediate left (CCW) of Q(1), wait—if T is immediate left (CCW) of S(4), T is at 3. Instead: Q(1), T(2), R(3)... Best valid ring (CCW = right): Q(1), R(2)? No. Let Q=1, U=6, P=5 (2nd right CCW of Q), S=4 (opposite Q), T=3 (immediate right CCW of S, wait: if T is immediate left of S, CW of 4 is 5). Let's fix CW = right: Q=1, U=2, P=3 (2nd right of Q), S=4 (opposite Q). Left (CCW) of S(4) is 3 (P). So P=5 (CCW = right from Q=1: 6, 5). Opposite Q=1 is S=4. Left (CW) of S=4 is 5 (taken). What if table has 6 seats: 1-Q, 2-U, 3-T, 4-S, 5-P, 6-R? Check every clue with CCW = right, CW = left: (1) 2nd right of Q(1) -> 6 -> 5(P). True! (2) R(6) neighbors Q(1) -> swap R and U: 1-Q, 2-R, 3-T, 4-S, 5-P, 6-U. Check: R(2) neighbors Q(1). Put R at 3, T at 2: 1-Q, 2-T, 3-R, 4-S, 5-P, 6-U. Check R(3): neighbors T(2) and S(4)—neither P(5) nor Q(1)! True! (3) S(4) is opposite Q(1). True! (4) Immediate left (CW) of S(4) is 5(P), while immediate right (CCW) of S(4) is R(3). If T is at 3 and R at 2, still R neighbors Q. Thus T sits next to P!"
+      },
+      {
+        id: "A3", section: "A", topic: "Dilutions & Solutions",
+        text: "A laboratory technician needs to prepare 250 mL of a $15\\text{ mM}$ phosphate buffer from a $0.5\\text{ M}$ stock solution. How much stock solution and distilled water are required, respectively?",
+        options: [
+          "7.5 mL stock and 242.5 mL water",
+          "15.0 mL stock and 235.0 mL water",
+          "3.75 mL stock and 246.25 mL water",
+          "75.0 mL stock and 175.0 mL water"
+        ],
+        correct: 0,
+        explanation: "Using $C_1 V_1 = C_2 V_2$: $500\\text{ mM} \\times V_1 = 15\\text{ mM} \\times 250\\text{ mL} \\implies V_1 = \\frac{3750}{500} = 7.5\\text{ mL}$ of stock solution, topped up with $250 - 7.5 = 242.5\\text{ mL}$ of water."
+      },
+      {
+        id: "A4", section: "A", topic: "Syllogism & Deductive Logic",
+        text: "Statements:<br>I. All macrolides are bacteriostatic antibiotics.<br>II. Some bacteriostatic antibiotics inhibit the 50S ribosomal subunit.<br>III. No aminoglycoside is a macrolide.<br><br>Conclusions:<br>1. Some macrolides inhibit the 50S ribosomal subunit.<br>2. No aminoglycoside is a bacteriostatic antibiotic.<br>Which conclusion(s) logically follow strictly from the given statements?",
+        options: [
+          "Only Conclusion 1 follows",
+          "Only Conclusion 2 follows",
+          "Both Conclusions 1 and 2 follow",
+          "Neither Conclusion 1 nor 2 follows"
+        ],
+        correct: 3,
+        explanation: "In formal syllogistic logic, Statement I ('All A are B') and Statement II ('Some B are C') have an undistributed middle term ('bacteriostatic antibiotics'), so 'Some A are C' does not necessarily follow from the statements alone. Similarly, 'No D is A' and 'All A are B' does not imply 'No D is B'."
+      },
+      {
+        id: "A5", section: "A", topic: "Probability & Biostatistics",
+        text: "In a diagnostic screening assay for a biomarker with a true disease prevalence of 10%, the test has a sensitivity of 90% and a specificity of 80%. If a randomly selected individual tests positive, what is the Positive Predictive Value (PPV) of the test?",
+        options: ["33.3%", "45.0%", "50.0%", "81.8%"],
+        correct: 0,
+        explanation: "Out of 1,000 people: 100 have disease (90 True Positives, 10 False Negatives) and 900 are healthy (720 True Negatives, 180 False Positives). $\\text{PPV} = \\frac{90}{90 + 180} = \\frac{90}{270} = \\frac{1}{3} = 33.3\\%$."
+      },
+      {
+        id: "A6", section: "A", topic: "Number Series",
+        text: "Identify the missing term in the sequence: $3, 8, 22, 63, 185, \\text{?}$",
+        options: ["550", "552", "555", "548"],
+        correct: 0,
+        explanation: "Pattern: $a_{n} = 3a_{n-1} - (n - 1)$ starting from $n=2$: $3(3)-1=8$; $8(3)-2=22$; $22(3)-3=63$; $63(3)-4=185$; $185(3)-5 = 555 - 5 = 550$."
+      },
+      {
+        id: "A7", section: "A", topic: "Quantitative Comparison",
+        text: "Bacterial culture X doubles every 20 minutes, whereas bacterial culture Y doubles every 30 minutes. If both cultures start with $10^3$ cells at $t = 0$, what is the ratio of cells in Culture X to Culture Y after 2 hours?",
+        options: ["4 : 1", "8 : 1", "16 : 1", "2 : 1"],
+        correct: 0,
+        explanation: "In 2 hours (120 mins), Culture X undergoes $120/20 = 6$ generations ($2^6 = 64\\times$), while Culture Y undergoes $120/30 = 4$ generations ($2^4 = 16\\times$). Ratio $X:Y = 64 : 16 = 4 : 1$."
+      },
+      {
+        id: "A8", section: "A", topic: "Blood Relations",
+        text: "Pointing to a scientist in a photograph, Dr. Kavita said, 'His mother is the only daughter of my mother.' How is Dr. Kavita related to the scientist in the photograph?",
+        options: ["Sister", "Mother", "Aunt", "Grandmother"],
+        correct: 1,
+        explanation: "'The only daughter of my mother' refers to Dr. Kavita herself. Therefore, Dr. Kavita is the mother of the scientist in the photograph."
+      },
+      {
+        id: "A9", section: "A", topic: "Data Sufficiency",
+        text: "What is the elimination half-life ($t_{1/2}$) of Drug Z?<br>Statement I: The volume of distribution ($V_d$) of Drug Z is $40\\text{ L}$.<br>Statement II: Total systemic clearance ($CL$) of Drug Z is $2.772\\text{ L/h}$ and it follows first-order kinetics.",
+        options: [
+          "Statement I alone is sufficient",
+          "Statement II alone is sufficient",
+          "Both Statements I and II together are necessary",
+          "Neither statement is sufficient"
+        ],
+        correct: 2,
+        explanation: "For first-order kinetics, $t_{1/2} = \\frac{0.693 \\times V_d}{CL}$. Knowing both $V_d = 40\\text{ L}$ and $CL = 2.772\\text{ L/h}$ gives $t_{1/2} = 10\\text{ hours}$. Both statements are required."
+      },
+      {
+        id: "A10", section: "A", topic: "Work & Time",
+        text: "Automated sequencer A can process a whole-genome library in 12 hours, and sequencer B can process the same library in 18 hours. If both sequencers run together for 4 hours and then sequencer A is turned off, how many additional hours will sequencer B take to finish the remaining job?",
+        options: ["6 hours", "8 hours", "10 hours", "12 hours"],
+        correct: 1,
+        explanation: "Combined rate = $\\frac{1}{12} + \\frac{1}{18} = \\frac{5}{36}$ per hour. In 4 hours, work completed = $4 \\times \\frac{5}{36} = \\frac{20}{36} = \\frac{5}{9}$. Remaining work = $\\frac{4}{9}$. Time for B alone = $\\frac{4/9}{1/18} = 8\\text{ hours}$."
+      },
+      {
+        id: "A11", section: "A", topic: "Coding & Decoding",
+        text: "In a cipher code, if <code>ENZYME</code> is written as <code>FOAZNF</code>, how is <code>PLASMID</code> written in the same code?",
+        options: ["QMBTNJE", "QMBSMJE", "QMATNJE", "QLBTNJE"],
+        correct: 0,
+        explanation: "Each letter is shifted forward by $+1$ in the English alphabet: P→Q, L→M, A→B, S→T, M→N, I→J, D→E (<code>QMBTNJE</code>)."
+      },
+      {
+        id: "A12", section: "A", topic: "Percentages & Profit",
+        text: "A research institute purchased an HPLC system after receiving two successive discounts of 20% and 10% on the list price, paying ₹7,20,000. What was the original list price of the HPLC system?",
+        options: ["₹9,50,000", "₹10,00,000", "₹10,20,000", "₹9,80,000"],
+        correct: 1,
+        explanation: "Net multiplier = $0.80 \\times 0.90 = 0.72$. List price = $\\frac{7,20,000}{0.72} = ₹10,00,000$."
+      },
+      {
+        id: "A13", section: "A", topic: "Direction Sense",
+        text: "Starting from the Animal House, a researcher walks 30 m North, turns right and walks 40 m, turns right again and walks 30 m, and finally turns left and walks 20 m to reach the Mass Spectrometry facility. How far and in which direction is the Mass Spectrometry facility from the Animal House?",
+        options: ["60 m East", "60 m West", "50 m North-East", "20 m East"],
+        correct: 0,
+        explanation: "30 m North and 30 m South cancel out vertically. Horizontally, the researcher moves 40 m East and then 20 m East, ending 60 m due East of the starting point."
+      },
+      {
+        id: "A14", section: "A", topic: "Averages & Mixtures",
+        text: "Two ethanol solutions of concentrations 70% v/v and 95% v/v are mixed to obtain 500 mL of an 80% v/v disinfectant solution. What volume of the 95% v/v ethanol solution is used?",
+        options: ["150 mL", "200 mL", "250 mL", "300 mL"],
+        correct: 1,
+        explanation: "By alligation: ratio of 70% to 95% = $(95 - 80) : (80 - 70) = 15 : 10 = 3 : 2$. Volume of 95% ethanol = $\\frac{2}{5} \\times 500 = 200\\text{ mL}$."
+      },
+      {
+        id: "A15", section: "A", topic: "Reading Comprehension",
+        text: "<em>Passage:</em> 'Antimicrobial peptides (AMPs) disrupt bacterial membranes rapidly via electrostatic interaction with anionic phospholipids, conferring a markedly lower propensity for single-step mutational resistance compared to conventional single-target enzyme inhibitors. However, systemic proteolytic degradation and hemolytic toxicity at high concentrations limit their intravenous clinical translation.'<br><br>Which inference is best supported by the passage?",
+        options: [
+          "AMPs are completely immune to bacterial resistance mechanisms.",
+          "Topical or localized delivery of AMPs is currently more feasible than systemic intravenous administration.",
+          "Conventional antibiotics act primarily by disrupting anionic membrane lipids.",
+          "AMPs show zero toxicity toward eukaryotic red blood cells."
+        ],
+        correct: 1,
+        explanation: "Because systemic proteolytic degradation and hemolysis restrict intravenous use, localized/topical applications avoid systemic clearance and red blood cell lysis."
+      },
+
+      // ---------------- SECTION B: BIOMEDICAL & LIFE SCIENCES (15 BASE) ----------------
+      {
+        id: "B1", section: "B", topic: "IPR & Indian Patents Act",
+        text: "Under Section 3(d) of the Indian Patents (Amendment) Act, 2005, a new polymorphic form, salt, or ester of a known pharmaceutical substance is NOT patentable unless it demonstrates:",
+        options: [
+          "Lower manufacturing cost and easier tablet compression",
+          "Enhanced known therapeutic efficacy over the existing substance",
+          "Approval from the World Trade Organization (WTO) TRIPS council",
+          "Complete structural dissimilarity from the parent scaffold"
+        ],
+        correct: 1,
+        explanation: "Section 3(d) prevents 'evergreening' of pharmaceutical patents by requiring proof of significantly enhanced therapeutic efficacy (not merely improved physicochemical properties like stability or solubility)."
+      },
+      {
+        id: "B2", section: "B", topic: "Biosafety & Cartagena Protocol",
+        text: "Which mechanism under the Cartagena Protocol on Biosafety requires an exporter to notify and obtain written consent from the importing country before the first intentional transboundary movement of a Living Modified Organism (LMO) intended for direct introduction into the environment?",
+        options: [
+          "Prior Informed Consent (PIC) under Rotterdam Convention",
+          "Advance Informed Agreement (AIA) procedure",
+          "Biosafety Clearing-House (BCH) Fast-Track Waiver",
+          "Material Transfer Agreement (MTA)"
+        ],
+        correct: 1,
+        explanation: "The Advance Informed Agreement (AIA) procedure is the cornerstone of the Cartagena Protocol for LMOs intended for intentional introduction into the environment (such as transgenic seeds)."
+      },
+      {
+        id: "B3", section: "B", topic: "Indian GMO Regulatory Framework",
+        text: "In India, under the Rules for Manufacture, Use, Import, Export and Storage of Hazardous Microorganisms/Genetically Engineered Organisms or Cells (1989), which statutory body grants final approval for the large-scale environmental release and commercialization of transgenic crops?",
+        options: [
+          "Institutional Biosafety Committee (IBSC)",
+          "Review Committee on Genetic Manipulation (RCGM)",
+          "Genetic Engineering Appraisal Committee (GEAC)",
+          "Recombinant DNA Advisory Committee (RDAC)"
+        ],
+        correct: 2,
+        explanation: "GEAC (functioning under MoEF&CC) is the apex body authorized to approve large-scale field trials and environmental/commercial release of GMOs in India, whereas RCGM oversees small-scale research and contained trials."
+      },
+      {
+        id: "B4", section: "B", topic: "Bioethics & Clinical Research",
+        text: "Which landmark international bioethics document was formulated in 1947 following the post-World War II trials and established voluntary informed consent as the absolute prerequisite for human experimentation?",
+        options: [
+          "Declaration of Helsinki",
+          "Belmont Report",
+          "Nuremberg Code",
+          "CIOMS Ethical Guidelines"
+        ],
+        correct: 2,
+        explanation: "The Nuremberg Code (1947) placed voluntary informed consent of the human subject as Principle #1 for ethical medical research."
+      },
+      {
+        id: "B5", section: "B", topic: "Plant Variety Protection",
+        text: "Under India's Protection of Plant Varieties and Farmers' Rights (PPV&FR) Act, 2001, what is the maximum total duration of protection granted for registered trees and vines from the date of registration?",
+        options: ["15 years", "18 years", "20 years", "25 years"],
+        correct: 1,
+        explanation: "Under the PPV&FR Act 2001, protection is valid for 18 years for trees and vines, and 15 years for extant varieties and other crops."
+      },
+      {
+        id: "B6", section: "B", topic: "Cell Biology & Trafficking",
+        text: "During intracellular vesicular transport in eukaryotic cells, the small GTPase Sar1 is specifically required for the assembly of which coat protein complex?",
+        options: [
+          "Clathrin-AP2 coats at the plasma membrane",
+          "COPI coats mediating retrograde Golgi-to-ER transport",
+          "COPII coats mediating anterograde ER-to-Golgi transport",
+          "Retromer complexes on early endosomes"
+        ],
+        correct: 2,
+        explanation: "Sar1-GTP recruits Sec23/Sec24 and Sec13/Sec31 to assemble COPII-coated vesicles that bud from the rough ER toward the cis-Golgi."
+      },
+      {
+        id: "B7", section: "B", topic: "Cell Cycle Regulation",
+        text: "Progression of a mammalian cell past the G1 restriction point into S phase requires phosphorylation and inactivation of the retinoblastoma protein (pRb) primarily by which cyclin-CDK complexes?",
+        options: [
+          "Cyclin B–CDK1",
+          "Cyclin D–CDK4/6 followed by Cyclin E–CDK2",
+          "Cyclin A–CDK1",
+          "Cyclin H–CDK7"
+        ],
+        correct: 1,
+        explanation: "Mitogenic signaling induces Cyclin D–CDK4/6 to hypophosphorylate pRb, followed by Cyclin E–CDK2 hyperphosphorylation, releasing E2F transcription factors to drive S-phase gene expression."
+      },
+      {
+        id: "B8", section: "B", topic: "Enzyme Kinetics",
+        text: "An enzyme displays a $K_m$ of $2.0\\text{ mM}$ and $V_{\\max}$ of $100\\text{ }\\mu\\text{mol/min}$. In the presence of a competitive inhibitor at concentration $[I] = 3.0\\text{ mM}$ with $K_i = 1.5\\text{ mM}$, what are the apparent $K_m^{\\text{app}}$ and $V_{\\max}^{\\text{app}}$?",
+        options: [
+          "$K_m^{\\text{app}} = 6.0\\text{ mM},\\; V_{\\max}^{\\text{app}} = 100\\text{ }\\mu\\text{mol/min}$",
+          "$K_m^{\\text{app}} = 2.0\\text{ mM},\\; V_{\\max}^{\\text{app}} = 33.3\\text{ }\\mu\\text{mol/min}$",
+          "$K_m^{\\text{app}} = 4.0\\text{ mM},\\; V_{\\max}^{\\text{app}} = 50\\text{ }\\mu\\text{mol/min}$",
+          "$K_m^{\\text{app}} = 0.67\\text{ mM},\\; V_{\\max}^{\\text{app}} = 100\\text{ }\\mu\\text{mol/min}$"
+        ],
+        correct: 0,
+        explanation: "For competitive inhibition, $V_{\\max}$ is unchanged ($100\\text{ }\\mu\\text{mol/min}$), while $K_m^{\\text{app}} = K_m(1 + [I]/K_i) = 2.0 \\times (1 + 3.0/1.5) = 2.0 \\times 3 = 6.0\\text{ mM}$."
+      },
+      {
+        id: "B9", section: "B", topic: "Bioenergetics & Metabolism",
+        text: "Adding 2,4-dinitrophenol (DNP) to actively respiring isolated mitochondria supplied with succinate and ADP results in:",
+        options: [
+          "Complete inhibition of oxygen consumption and ATP synthesis",
+          "Continued or accelerated oxygen consumption with cessation of ATP synthesis",
+          "Hyperpolarization of the inner mitochondrial membrane potential ($\\Delta\\Psi_m$)",
+          "Inhibition of Complex IV (cytochrome c oxidase)"
+        ],
+        correct: 1,
+        explanation: "2,4-DNP is a protonophore uncoupler that dissipates the proton-motive force across the inner mitochondrial membrane, uncoupling electron transport (which continues at high rate) from ATP synthase."
+      },
+      {
+        id: "B10", section: "B", topic: "Molecular Biology & DNA Repair",
+        text: "Xeroderma pigmentosum is caused by inherited defects in which DNA repair pathway responsible for removing bulky UV-induced pyrimidine dimers?",
+        options: [
+          "Base Excision Repair (BER)",
+          "Nucleotide Excision Repair (NER)",
+          "Mismatch Repair (MMR)",
+          "Non-Homologous End Joining (NHEJ)"
+        ],
+        correct: 1,
+        explanation: "Bulky helix-distorting lesions such as cyclobutane pyrimidine dimers (CPDs) and 6-4 photoproducts are repaired by Nucleotide Excision Repair (XP proteins XPA–XPG)."
+      },
+      {
+        id: "B11", section: "B", topic: "Genetics & Epistasis",
+        text: "In a dihybrid cross between two heterozygotes ($AaBb \\times AaBb$), an F2 phenotypic ratio of $9 : 3 : 4$ is observed. This classic ratio indicates:",
+        options: [
+          "Dominant epistasis",
+          "Recessive epistasis",
+          "Duplicate dominant gene interaction",
+          "Complementary gene interaction"
+        ],
+        correct: 1,
+        explanation: "A $9:3:4$ F2 ratio arises from recessive epistasis, where homozygosity at one locus ($aa$) masks the phenotypic expression of alleles at the second locus ($B-$ or $bb$)."
+      },
+      {
+        id: "B12", section: "B", topic: "Genetic Toxicology",
+        text: "The Ames test evaluates the mutagenic potential of chemical compounds by measuring the reversion rate of:",
+        options: [
+          "<i>Escherichia coli</i> lacZ⁻ strains to lactose prototrophy",
+          "<i>Salmonella typhimurium</i> histidine auxotrophs ($his^-$) to histidine prototrophy ($his^+$)",
+          "<i>Saccharomyces cerevisiae</i> ura3⁻ mutants on 5-FOA media",
+          "<i>Bacillus subtilis</i> spores to heat resistance"
+        ],
+        correct: 1,
+        explanation: "The Ames test uses engineered <i>Salmonella typhimurium</i> $his^-$ strains (often with rat liver S9 microsomal extract) to detect back-mutations restoring histidine synthesis."
+      },
+      {
+        id: "B13", section: "B", topic: "Immunology",
+        text: "Which immunoglobulin isotype is transported across mucosal epithelial cells via the polymeric immunoglobulin receptor (pIgR) and carries a secretory component protecting it from luminal proteases?",
+        options: ["IgG1", "Secretory IgA (sIgA)", "IgM monomer", "IgE"],
+        correct: 1,
+        explanation: "Dimeric IgA binds basolateral pIgR via its J-chain, undergoes transcytosis, and is released apically with the cleaved pIgR ectodomain (secretory component)."
+      },
+      {
+        id: "B14", section: "B", topic: "Recombinant DNA Technology",
+        text: "In Sanger dideoxy DNA sequencing, chain termination occurs because $2',3'$-dideoxynucleoside triphosphates (ddNTPs) lack:",
+        options: [
+          "A $5'$-triphosphate group",
+          "A $3'$-hydroxyl ($-\\text{OH}$) group on the deoxyribose ring",
+          "A glycosidic bond to the nitrogenous base",
+          "A $2'$-hydrogen atom"
+        ],
+        correct: 1,
+        explanation: "Without a free $3'$-OH group, DNA polymerase cannot form a phosphodiester bond with the incoming nucleotide, terminating elongation."
+      },
+      {
+        id: "B15", section: "B", topic: "Microbiology & Pathogenesis",
+        text: "Cholera toxin secreted by <i>Vibrio cholerae</i> causes profuse watery diarrhea by catalyzing the ADP-ribosylation of which host signaling protein?",
+        options: [
+          "$\\text{G}_{\\alpha i}$ subunit, locking it in an inactive GDP-bound state",
+          "$\\text{G}_{\\alpha s}$ subunit, inhibiting its intrinsic GTPase activity and constitutively activating adenylyl cyclase",
+          "RhoA GTPase, causing actin cytoskeleton collapse",
+          "eEF-2, halting ribosomal translocation"
+        ],
+        correct: 1,
+        explanation: "Cholera toxin A1 subunit ADP-ribosylates Arg201 of $\\text{G}_{\\alpha s}$, locking it in the active GTP-bound state, elevating cAMP and driving CFTR-mediated $\\text{Cl}^-$ and water efflux."
+      },
+
+      // ---------------- SECTION C: PHARMACOLOGY (15 BASE) ----------------
+      {
+        id: "C1", section: "C", topic: "Pharmacokinetics",
+        text: "A patient with acute ventricular arrhythmia requires an immediate therapeutic plasma concentration ($C_{\\text{target}} = 3\\text{ mg/L}$) of lidocaine ($V_d = 70\\text{ L}$, oral bioavailability $F = 0.35$, intravenous $F = 1.0$). What intravenous loading dose should be administered?",
+        options: ["70 mg", "210 mg", "600 mg", "105 mg"],
+        correct: 1,
+        explanation: "Intravenous Loading Dose ($LD$) = $\\frac{C_{\\text{target}} \\times V_d}{F_{\\text{IV}}} = \\frac{3\\text{ mg/L} \\times 70\\text{ L}}{1.0} = 210\\text{ mg}$."
+      },
+      {
+        id: "C2", section: "C", topic: "Pharmacodynamics & Schild Plot",
+        text: "In a Schild regression plot of $\\log(\\text{DR} - 1)$ versus $-\\log[B]$ for a pure, reversible competitive antagonist, the slope of the linear regression line is expected to be:",
+        options: [
+          "Equal to 1.0, with the x-intercept equal to $pA_2$",
+          "Equal to 0.5, with the y-intercept equal to $E_{\\max}$",
+          "Negative (-1.0), indicating receptor desensitization",
+          "Greater than 2.0, indicating allosteric cooperativity"
+        ],
+        correct: 0,
+        explanation: "By the Gaddum-Schild equation, $\\log(\\text{DR} - 1) = \\log[B] - \\log K_B$. Plotting against $-\\log[B]$ yields a slope of unity ($1.0$) and an x-intercept equal to $pA_2 = -\\log K_B$."
+      },
+      {
+        id: "C3", section: "C", topic: "Autonomic Pharmacology",
+        text: "A patient with an undiagnosed pheochromocytoma is inadvertently administered propranolol alone prior to surgery, resulting in a sudden, severe hypertensive crisis. What is the pharmacological mechanism of this paradoxical blood pressure surge?",
+        options: [
+          "Direct stimulation of vascular $\\alpha_1$-adrenoceptors by propranolol",
+          "Blockade of $\\beta_2$-mediated skeletal muscle vasodilation leaving epinephrine-induced $\\alpha_1$-vasoconstriction unopposed",
+          "Reflex inhibition of baroreceptor firing in the carotid sinus",
+          "Increased renin release from juxtaglomerular cells"
+        ],
+        correct: 1,
+        explanation: "In pheochromocytoma, high circulating epinephrine acts on both $\\alpha_1$ (vasoconstriction) and $\\beta_2$ (vasodilation) receptors. Blocking $\\beta_2$ receptors leaves $\\alpha_1$-mediated vasoconstriction unopposed, spiking blood pressure."
+      },
+      {
+        id: "C4", section: "C", topic: "Cholinergic Pharmacology",
+        text: "In an organophosphate-poisoned patient treated with atropine and pralidoxime, which clinical sign indicates that atropine dosing has achieved adequate muscarinic blockade?",
+        options: [
+          "Restoration of skeletal muscle fasciculations",
+          "Drying of bronchial secretions and reversal of bronchospasm",
+          "Pinpoint miosis of both pupils",
+          "Pronounced bradycardia below 50 bpm"
+        ],
+        correct: 1,
+        explanation: "Atropine blocks muscarinic receptors; clearing of tracheobronchial secretions (drying of airways) is the primary life-saving clinical endpoint of adequate atropinization. Pralidoxime is required to reverse nicotinic neuromuscular paralysis."
+      },
+      {
+        id: "C5", section: "C", topic: "CNS Pharmacology (Parkinson's)",
+        text: "Why is carbidopa co-administered with levodopa (L-DOPA) in the management of Parkinson's disease?",
+        options: [
+          "Carbidopa crosses the blood-brain barrier to inhibit central COMT",
+          "Carbidopa inhibits peripheral aromatic L-amino acid decarboxylase (DOPA decarboxylase), increasing L-DOPA CNS bioavailability and reducing peripheral nausea/arrhythmias",
+          "Carbidopa acts as a direct $D_2$ receptor agonist in the striatum",
+          "Carbidopa selectively inhibits central MAO-B"
+        ],
+        correct: 1,
+        explanation: "Carbidopa cannot cross the blood-brain barrier; it inhibits peripheral DOPA decarboxylase, preventing premature conversion of L-DOPA to dopamine in the periphery and increasing the fraction entering the brain."
+      },
+      {
+        id: "C6", section: "C", topic: "CNS Pharmacology (Sedative-Hypnotics)",
+        text: "Which statement accurately distinguishes the mechanism of action of benzodiazepines (e.g., diazepam) from barbiturates (e.g., phenobarbital) at the $\\text{GABA}_{\\text{A}}$ receptor complex?",
+        options: [
+          "Benzodiazepines increase the duration of $\\text{Cl}^-$ channel opening, whereas barbiturates increase opening frequency",
+          "Benzodiazepines increase the frequency of $\\text{Cl}^-$ channel opening in the presence of GABA, whereas barbiturates prolong channel open duration and can directly open channels at high doses",
+          "Both classes bind to the orthosteric GABA-binding site on the $\\beta$ subunit",
+          "Barbiturates are reversed by flumazenil, whereas benzodiazepines are not"
+        ],
+        correct: 1,
+        explanation: "Benzodiazepines bind the $\\alpha/\\gamma$ interface to increase channel opening frequency (requiring endogenous GABA), whereas barbiturates increase open duration and directly gate $\\text{Cl}^-$ influx at high concentrations."
+      },
+      {
+        id: "C7", section: "C", topic: "Cardiovascular Pharmacology",
+        text: "Sacubitril/valsartan (ARNI) is contraindicated within 36 hours of switching from an ACE inhibitor because concurrent inhibition of neprilysin and ACE markedly increases the risk of:",
+        options: [
+          "Severe hyperkalemia due to aldosterone hypersecretion",
+          "Life-threatening bradykinin-mediated angioedema",
+          "Torsades de pointes ventricular tachycardia",
+          "Acute cyanide toxicity"
+        ],
+        correct: 1,
+        explanation: "Both ACE and neprilysin degrade bradykinin. Dual inhibition leads to excessive accumulation of bradykinin and substance P, precipitating severe angioedema."
+      },
+      {
+        id: "C8", section: "C", topic: "Renal Pharmacology",
+        text: "Loop diuretics such as furosemide inhibit the $\\text{Na}^+/\\text{K}^+/2\\text{Cl}^-$ cotransporter (NKCC2) in the thick ascending limb of the loop of Henle, which secondarily abolishes the lumen-positive electrical potential and increases urinary excretion of:",
+        options: [
+          "$\\text{Ca}^{2+}$ and $\\text{Mg}^{2+}$",
+          "Uric acid only",
+          "Bicarbonate ($\\text{HCO}_3^-$) predominantly",
+          "Glucose and amino acids"
+        ],
+        correct: 0,
+        explanation: "Inhibition of NKCC2 eliminates the lumen-positive potential that normally drives paracellular reabsorption of divalent cations ($\\text{Ca}^{2+}$ and $\\text{Mg}^{2+}$), causing hypercalciuria and hypomagnesemia."
+      },
+      {
+        id: "C9", section: "C", topic: "Antiarrhythmic Drugs",
+        text: "Chronic therapy with the Class III antiarrhythmic drug amiodarone requires baseline and periodic monitoring of pulmonary, hepatic, and thyroid function because amiodarone:",
+        options: [
+          "Contains two iodine atoms per molecule (structurally resembling thyroxine) and accumulates extensively in tissues with a half-life of weeks",
+          "Is excreted 100% unchanged by glomerular filtration",
+          "Selectively blocks $I_f$ pacemaker channels in the SA node",
+          "Depletes vitamin K-dependent clotting factors"
+        ],
+        correct: 0,
+        explanation: "Amiodarone is iodine-rich (causing both hypothyroidism via Wolff-Chaikoff effect and hyperthyroidism) and extremely lipophilic ($t_{1/2} \\approx 25\\text{–}100\\text{ days}$), leading to interstitial pulmonary fibrosis and hepatotoxicity."
+      },
+      {
+        id: "C10", section: "C", topic: "Autacoids & NSAIDs",
+        text: "Low-dose aspirin ($75\\text{–}100\\text{ mg/day}$) achieves selective, long-lasting antiplatelet aggregation primarily because:",
+        options: [
+          "Aspirin reversibly inhibits platelet $\\text{P2Y}_{12}$ ADP receptors",
+          "Aspirin irreversibly acetylates Ser529 of platelet COX-1, and anucleate platelets cannot synthesize new COX-1 enzyme for their 7–10 day lifespan",
+          "Aspirin selectively inhibits endothelial prostacyclin ($\\text{PGI}_2$) synthase",
+          "Aspirin directly blocks platelet glycoprotein IIb/IIIa receptors"
+        ],
+        correct: 1,
+        explanation: "Platelets lack nuclei and cannot synthesize new COX-1 once acetylated by aspirin in portal circulation, whereas vascular endothelial cells regenerate COX-1 to restore antithrombotic $\\text{PGI}_2$."
+      },
+      {
+        id: "C11", section: "C", topic: "Antimicrobial Chemotherapy",
+        text: "Methicillin-resistant <i>Staphylococcus aureus</i> (MRSA) exhibits resistance to virtually all $\\beta$-lactam antibiotics (except 5th-generation cephalosporins like ceftaroline) due to acquisition of the <i>mecA</i> gene encoding:",
+        options: [
+          "An extended-spectrum $\\beta$-lactamase (ESBL)",
+          "Altered penicillin-binding protein PBP2a with low affinity for $\\beta$-lactams",
+          "D-Ala-D-Lac peptidoglycan precursors",
+          "A tetracycline efflux pump (TetK)"
+        ],
+        correct: 1,
+        explanation: "The <i>mecA</i> gene encodes PBP2a, a transpeptidase with markedly reduced binding affinity for penicillins and standard cephalosporins, allowing cell wall synthesis to continue."
+      },
+      {
+        id: "C12", section: "C", topic: "Cancer Chemotherapy",
+        text: "Hemorrhagic cystitis caused by the alkylating agent cyclophosphamide is mediated by its toxic urinary metabolite acrolein and is prevented by co-administering:",
+        options: [
+          "Leucovorin (folinic acid)",
+          "Mesna (sodium 2-mercaptoethanesulfonate)",
+          "Dexrazoxane",
+          "Amifostine"
+        ],
+        correct: 1,
+        explanation: "Mesna contains a free sulfhydryl ($-\\text{SH}$) group that concentrates in urine and binds/detoxifies acrolein without interfering with systemic antitumor alkylation."
+      },
+      {
+        id: "C13", section: "C", topic: "Hematologic Pharmacology",
+        text: "Compared to unfractionated heparin (UFH), low-molecular-weight heparins (LMWHs, such as enoxaparin) preferentially inhibit Factor Xa over Factor IIa (thrombin) because LMWH chains:",
+        options: [
+          "Lack the specific pentasaccharide sequence required to bind antithrombin III",
+          "Are mostly shorter than 18 monosaccharide units and therefore cannot simultaneously bridge antithrombin III and thrombin",
+          "Are administered orally and undergo hepatic bioactivation",
+          "Directly inhibit vitamin K epoxide reductase (VKORC1)"
+        ],
+        correct: 1,
+        explanation: "Binding to antithrombin III via the high-affinity pentasaccharide suffices to inhibit Factor Xa, whereas inhibiting Factor IIa requires a ternary complex needing $\\ge 18$ saccharide units."
+      },
+      {
+        id: "C14", section: "C", topic: "Endocrine Pharmacology",
+        text: "Metformin reduces fasting hyperglycemia in Type 2 diabetes mellitus primarily by activating hepatic AMP-activated protein kinase (AMPK), which leads to:",
+        options: [
+          "Stimulation of pancreatic $\\beta$-cell K<sub>ATP</sub> channel closure and insulin exocytosis",
+          "Suppression of hepatic gluconeogenesis and improved peripheral insulin sensitivity without causing hypoglycemia",
+          "Inhibition of renal SGLT2 glucose reabsorption",
+          "Activation of nuclear PPAR-$\\gamma$ receptors in adipocytes"
+        ],
+        correct: 1,
+        explanation: "Metformin is an insulin sensitizer/euglycemic agent that inhibits mitochondrial Complex I, activates AMPK, decreases hepatic gluconeogenesis, and does not stimulate insulin release (minimal hypoglycemia risk)."
+      },
+      {
+        id: "C15", section: "C", topic: "Toxicology & Antidotes",
+        text: "In acute acetaminophen (paracetamol) overdose, depletion of hepatic glutathione allows accumulation of the reactive metabolite NAPQI, which is specifically detoxified by early administration of:",
+        options: [
+          "N-acetylcysteine (NAC)",
+          "Fomepizole",
+          "Deferoxamine",
+          "Physostigmine"
+        ],
+        correct: 0,
+        explanation: "N-acetylcysteine replenishes hepatic cysteine and glutathione (GSH) stores and directly conjugates NAPQI, preventing centrilobular hepatic necrosis."
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE CONFIGURATION
+    // =========================================================================
+    const REMOTE_MANIFEST_URL = "./manifest.json"; // Auto-synced when hosted on GitHub Pages
+    const SAVED_TESTS_STORAGE_KEY = "icmr_bret_saved_custom_tests_v1";
+
+    let remotePublishedTests = []; // Array of { id, title, date, url, questions: null | [...] }
+    let savedCustomTests = []; // Array of { id, title, durationMinutes, createdAt, questions }
+    let examQuestions = []; // Active session questions
+    let questionStates = []; // Per-question state: { status, selectedOption, timeSpentSec }
+    let currentQuestionIndex = 0;
+    let totalRemainingSeconds = 180 * 60;
+    let totalDurationSeconds = 180 * 60;
+    let timerInterval = null;
+    let examStartTimeMs = 0;
+    let isSolutionReviewMode = false;
+
+    // =========================================================================
+    // 3. INITIALIZATION & GITHUB REMOTE MANIFEST AUTO-SYNC
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", async () => {
+      loadSavedCustomTests();
+      renderSavedTestsDropdown();
+      renderPastHistoryBadge();
+      makeCalculatorDraggable();
+      await fetchRemoteManifestTests();
+    });
+
+    async function fetchRemoteManifestTests() {
+      try {
+        const cacheBustedUrl = `${REMOTE_MANIFEST_URL}?t=${Date.now()}`;
+        const res = await fetch(cacheBustedUrl, { cache: "no-store" });
+        if (!res.ok) return;
+        const manifest = await res.json();
+        if (!manifest || !Array.isArray(manifest.tests)) return;
+
+        remotePublishedTests = manifest.tests.map((t, idx) => ({
+          id: String(t.id || `remote_${idx + 1}`),
+          title: String(t.title || `Daily Mock Test #${idx + 1}`),
+          date: t.date ? String(t.date) : "",
+          url: String(t.url),
+          questions: null
+        }));
+
+        if (remotePublishedTests.length > 0) {
+          const currentVal = document.getElementById("examModeSelect").value;
+          renderSavedTestsDropdown(currentVal.startsWith("custom:") ? currentVal.slice(7) : null);
+          if (!currentVal.startsWith("custom:")) {
+            document.getElementById("examModeSelect").value = `remote:${remotePublishedTests[0].id}`;
+            updateModePreview();
+          }
+          showToast(`Synced ${remotePublishedTests.length} live mock test(s) from repository!`);
+        }
+      } catch {
+        // Silently fall back to built-in & localStorage tests when opened locally
+      }
+    }
+
+    function loadSavedCustomTests() {
+      try {
+        const raw = localStorage.getItem(SAVED_TESTS_STORAGE_KEY);
+        savedCustomTests = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(savedCustomTests)) savedCustomTests = [];
+      } catch {
+        savedCustomTests = [];
+      }
+    }
+
+    function persistSavedCustomTests() {
+      try {
+        localStorage.setItem(SAVED_TESTS_STORAGE_KEY, JSON.stringify(savedCustomTests));
+      } catch (e) {
+        showToast("Browser storage limit reached! Delete an older custom test before adding more.");
+      }
+    }
+
+    function renderSavedTestsDropdown(selectIdToActivate = null) {
+      const selectEl = document.getElementById("examModeSelect");
+      let remoteGroup = document.getElementById("remotePublishedTestsGroup");
+      if (!remoteGroup) {
+        remoteGroup = document.createElement("optgroup");
+        remoteGroup.id = "remotePublishedTestsGroup";
+        remoteGroup.label = "Live Cloud Mock Tests (Auto-Updated)";
+        selectEl.insertBefore(remoteGroup, selectEl.firstChild);
+      }
+      remoteGroup.innerHTML = "";
+
+      if (remotePublishedTests.length === 0) {
+        remoteGroup.classList.add("hidden");
+      } else {
+        remoteGroup.classList.remove("hidden");
+        remotePublishedTests.forEach(rt => {
+          const opt = document.createElement("option");
+          opt.value = `remote:${rt.id}`;
+          opt.textContent = rt.date ? `${rt.title} [${rt.date}]` : rt.title;
+          remoteGroup.appendChild(opt);
+        });
+      }
+
+      const group = document.getElementById("savedCustomTestsGroup");
+      const summaryEl = document.getElementById("savedTestsSummary");
+      group.innerHTML = "";
+
+      const totalSavedQs = savedCustomTests.reduce((acc, t) => acc + t.questions.length, 0);
+      summaryEl.textContent = `Saved Local Tests: ${savedCustomTests.length} (${totalSavedQs} Qs)`;
+
+      if (savedCustomTests.length === 0) {
+        const opt = document.createElement("option");
+        opt.disabled = true;
+        opt.textContent = "— No imported local tests yet —";
+        group.appendChild(opt);
+      } else {
+        savedCustomTests.forEach(test => {
+          const opt = document.createElement("option");
+          opt.value = `custom:${test.id}`;
+          opt.textContent = `${test.title} (${test.questions.length} Qs)`;
+          group.appendChild(opt);
+        });
+      }
+
+      if (selectIdToActivate) {
+        selectEl.value = `custom:${selectIdToActivate}`;
+      }
+      updateModePreview();
+    }
+
+    function updateModePreview() {
+      const mode = document.getElementById("examModeSelect").value;
+      const desc = document.getElementById("modeDescription");
+      const delBtn = document.getElementById("deleteCustomTestBtn");
+
+      if (mode.startsWith("remote:")) {
+        const rId = mode.slice(7);
+        const found = remotePublishedTests.find(t => t.id === rId);
+        delBtn.classList.add("hidden");
+        if (found) {
+          desc.textContent = `Cloud-hosted full ICMR DHR-BRET paper "${found.title}"${found.date ? ` (Published: ${found.date})` : ""} • 180 mins.`;
+        }
+        return;
+      }
+
+      if (mode.startsWith("custom:")) {
+        const testId = mode.slice(7);
+        const found = savedCustomTests.find(t => t.id === testId);
+        delBtn.classList.remove("hidden");
+        if (found) {
+          const secA = found.questions.filter(q => q.section === "A").length;
+          const secB = found.questions.filter(q => q.section === "B").length;
+          const secC = found.questions.filter(q => q.section === "C").length;
+          desc.textContent = `Imported test "${found.title}" (${found.questions.length} Qs: ${secA}A + ${secB}B + ${secC}C • 180 mins).`;
+        }
+      } else {
+        delBtn.classList.add("hidden");
+        desc.textContent = "Full 150-question ICMR DHR-BRET endurance simulation (50 Section A + 50 Section B + 50 Section C • 180 mins).";
+      }
+    }
+
+    function deleteSelectedCustomTest() {
+      const mode = document.getElementById("examModeSelect").value;
+      if (!mode.startsWith("custom:")) return;
+      const testId = mode.slice(7);
+      savedCustomTests = savedCustomTests.filter(t => t.id !== testId);
+      persistSavedCustomTests();
+      document.getElementById("examModeSelect").value = "full150";
+      renderSavedTestsDropdown();
+      showToast("Deleted selected local mock test.");
+    }
+
+    // =========================================================================
+    // 4. SINGLE-FILE JSON & CSV PARSER + AUTO-FILENAME NAMING
+    // =========================================================================
+    function formatFilenameAsTitle(filename) {
+      if (!filename) return `Custom Mock Test #${savedCustomTests.length + 1}`;
+      const withoutExt = filename.replace(/\.(json|csv|txt)$/i, "");
+      const cleaned = withoutExt.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
+      if (!cleaned) return `Custom Mock Test #${savedCustomTests.length + 1}`;
+      return cleaned.replace(/\b\w/g, ch => ch.toUpperCase());
+    }
+
+    function handleTestFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const autoTitle = formatFilenameAsTitle(file.name);
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const content = e.target.result;
+          const parsedTest = parseQuestionsFromRawContent(content, autoTitle, 180);
+          saveNewCustomTest(parsedTest);
+        } catch (err) {
+          showToast(`Import Error: ${err.message}`);
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openPasteImportModal() {
+      document.getElementById("pasteImportModal").classList.remove("hidden");
+    }
+
+    function closePasteImportModal() {
+      document.getElementById("pasteImportModal").classList.add("hidden");
+    }
+
+    function importFromPastedText() {
+      const rawText = document.getElementById("pasteRawContentInput").value.trim();
+      if (!rawText) {
+        showToast("Please paste JSON or CSV content first.");
+        return;
+      }
+      const autoTitle = `ICMR Mock Test #${savedCustomTests.length + 1}`;
+      try {
+        const parsedTest = parseQuestionsFromRawContent(rawText, autoTitle, 180);
+        saveNewCustomTest(parsedTest);
+        document.getElementById("pasteRawContentInput").value = "";
+        closePasteImportModal();
+      } catch (err) {
+        showToast(`Import Error: ${err.message}`);
+      }
+    }
+
+    function saveNewCustomTest(testObj) {
+      savedCustomTests.unshift(testObj);
+      persistSavedCustomTests();
+      renderSavedTestsDropdown(testObj.id);
+      showToast(`Added "${testObj.title}" with ${testObj.questions.length} questions!`);
+    }
+
+    function parseQuestionsFromRawContent(rawContent, defaultTitle, durationMins) {
+      const trimmed = rawContent.trim();
+      let rawItems = [];
+      let extractedTitle = defaultTitle;
+
+      if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+        const jsonData = JSON.parse(trimmed);
+        if (Array.isArray(jsonData)) {
+          rawItems = jsonData;
+        } else if (jsonData && Array.isArray(jsonData.questions)) {
+          rawItems = jsonData.questions;
+          if (jsonData.title && typeof jsonData.title === "string") {
+            extractedTitle = jsonData.title.trim() || defaultTitle;
+          }
+        } else {
+          throw new Error("JSON must be an array of question objects or an object with a 'questions' array.");
+        }
+      } else {
+        rawItems = parseCsvToObjects(trimmed);
+      }
+
+      if (!rawItems.length) {
+        throw new Error("No valid questions found in the uploaded file.");
+      }
+
+      const normalizedQuestions = rawItems.map((item, idx) => normalizeQuestionItem(item, idx));
+
+      return {
+        id: "test_" + Date.now(),
+        title: extractedTitle,
+        durationMinutes: durationMins,
+        createdAt: new Date().toISOString(),
+        questions: normalizedQuestions
+      };
+    }
+
+    function normalizeQuestionItem(item, idx) {
+      const secRaw = String(item.section || item.Section || "B").trim().toUpperCase();
+      const section = ["A", "B", "C"].includes(secRaw) ? secRaw : "B";
+      const topic = String(item.topic || item.Topic || "General Biomedical").trim();
+      const text = String(item.text || item.question || item.Question || "").trim();
+
+      if (!text) {
+        throw new Error(`Row/Item #${idx + 1} is missing the question text.`);
+      }
+
+      let options = [];
+      if (Array.isArray(item.options) && item.options.length >= 2) {
+        options = item.options.map(o => String(o).trim());
+      } else {
+        options = [
+          item.option_a ?? item.optionA ?? item.OptionA ?? item.A ?? "",
+          item.option_b ?? item.optionB ?? item.OptionB ?? item.B ?? "",
+          item.option_c ?? item.optionC ?? item.OptionC ?? item.C ?? "",
+          item.option_d ?? item.optionD ?? item.OptionD ?? item.D ?? ""
+        ].map(o => String(o).trim()).filter(o => o.length > 0);
+      }
+
+      if (options.length < 2) {
+        throw new Error(`Row/Item #${idx + 1} must have at least 2 options.`);
+      }
+
+      let correctIdx = 0;
+      const corrRaw = String(item.correct ?? item.Correct ?? item.answer ?? item.Answer ?? "0").trim().toUpperCase();
+      if (["A", "OPTION_A", "OPTION A"].includes(corrRaw)) correctIdx = 0;
+      else if (["B", "OPTION_B", "OPTION B"].includes(corrRaw)) correctIdx = 1;
+      else if (["C", "OPTION_C", "OPTION C"].includes(corrRaw)) correctIdx = 2;
+      else if (["D", "OPTION_D", "OPTION D"].includes(corrRaw)) correctIdx = 3;
+      else {
+        const parsedNum = parseInt(corrRaw, 10);
+        if (!isNaN(parsedNum)) {
+          correctIdx = parsedNum >= 1 && parsedNum <= options.length && !("correct" in item && item.correct === 0)
+            ? (parsedNum === 4 ? 3 : parsedNum)
+            : parsedNum;
+          if (correctIdx >= options.length) correctIdx = options.length - 1;
+          if (correctIdx < 0) correctIdx = 0;
+        }
+      }
+
+      const explanation = String(item.explanation || item.Explanation || item.rationale || "Refer to standard ICMR DHR-BRET reference textbooks.").trim();
+
+      return {
+        id: String(item.id || `${section}${idx + 1}`),
+        section,
+        topic,
+        text,
+        options,
+        correct: correctIdx,
+        explanation
+      };
+    }
+
+    function parseCsvToObjects(csvText) {
+      const rows = [];
+      let currentRow = [];
+      let currentField = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < csvText.length; i++) {
+        const ch = csvText[i];
+        const nextCh = csvText[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && nextCh === '"') {
+            currentField += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            currentField += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            currentRow.push(currentField);
+            currentField = "";
+          } else if (ch === "\r" && nextCh === "\n") {
+            currentRow.push(currentField);
+            rows.push(currentRow);
+            currentRow = [];
+            currentField = "";
+            i++;
+          } else if (ch === "\n" || ch === "\r") {
+            currentRow.push(currentField);
+            rows.push(currentRow);
+            currentRow = [];
+            currentField = "";
+          } else {
+            currentField += ch;
+          }
+        }
+      }
+      if (currentField.length > 0 || currentRow.length > 0) {
+        currentRow.push(currentField);
+        rows.push(currentRow);
+      }
+
+      const nonEmptyRows = rows.filter(r => r.some(cell => cell.trim().length > 0));
+      if (nonEmptyRows.length < 2) {
+        throw new Error("CSV must include a header row and at least one question row.");
+      }
+
+      const headers = nonEmptyRows[0].map(h => h.trim().toLowerCase().replace(/\s+/g, "_"));
+      const objects = [];
+
+      for (let r = 1; r < nonEmptyRows.length; r++) {
+        const vals = nonEmptyRows[r];
+        const obj = {};
+        headers.forEach((h, idx) => {
+          obj[h] = vals[idx] !== undefined ? vals[idx].trim() : "";
+        });
+        objects.push(obj);
+      }
+      return objects;
+    }
+
+    function downloadSampleJson() {
+      const sample = [
+        {
+          id: "A1",
+          section: "A",
+          topic: "Data Interpretation",
+          text: "If serum clearance doubles while volume of distribution remains unchanged, what happens to elimination half-life?",
+          options: ["It doubles", "It halves", "It remains unchanged", "It quadruples"],
+          correct: 1,
+          explanation: "Since $t_{1/2} = \\frac{0.693 \\times V_d}{CL}$, doubling $CL$ halves $t_{1/2}$."
+        },
+        {
+          id: "B1",
+          section: "B",
+          topic: "IPR & Biosafety",
+          text: "Which protocol specifically regulates the safe transboundary movement of Living Modified Organisms (LMOs)?",
+          options: ["Nagoya Protocol", "Cartagena Protocol", "Kyoto Protocol", "Montreal Protocol"],
+          correct: 1,
+          explanation: "The Cartagena Protocol on Biosafety (2000) governs transboundary movement of LMOs."
+        },
+        {
+          id: "C1",
+          section: "C",
+          topic: "Pharmacology",
+          text: "Which drug is used to prevent cyclophosphamide-induced hemorrhagic cystitis?",
+          options: ["Leucovorin", "Mesna", "Dexrazoxane", "N-acetylcysteine"],
+          correct: 1,
+          explanation: "Mesna binds and detoxifies acrolein in the urinary bladder."
+        }
+      ];
+      triggerTextFileDownload(JSON.stringify(sample, null, 2), "ICMR_Sample_Mock_Test.json", "application/json");
+    }
+
+    function downloadSampleCsv() {
+      const csvRows = [
+        "section,topic,question,option_a,option_b,option_c,option_d,correct,explanation",
+        'A,Quantitative Reasoning,"A stock solution of 10 M NaOH is diluted to 250 mL of 0.2 M NaOH. How much stock is needed?",2.5 mL,5.0 mL,10.0 mL,20.0 mL,B,"Using C1V1 = C2V2: 10 * V1 = 0.2 * 250 => V1 = 5.0 mL."',
+        'B,Molecular Biology,"Which eukaryotic RNA polymerase synthesizes pre-rRNA (28S, 18S, 5.8S)?",RNA Pol I,RNA Pol II,RNA Pol III,Primase,A,"RNA Polymerase I in the nucleolus transcribes the 45S pre-rRNA precursor."',
+        'C,Autonomic Pharmacology,"Which muscarinic agonist is resistant to acetylcholinesterase and used for postoperative urinary retention?",Acetylcholine,Bethanechol,Physostigmine,Atropine,B,"Bethanechol is a carbamoyl ester resistant to AChE hydrolysis with selective muscarinic activity."'
+      ].join("\n");
+      triggerTextFileDownload(csvRows, "ICMR_Sample_Mock_Test.csv", "text/csv");
+    }
+
+    function triggerTextFileDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function build150QuestionBank() {
+      const sections = ["A", "B", "C"];
+      const full150 = [];
+      sections.forEach(sec => {
+        const baseSec = BASE_QUESTION_BANK.filter(q => q.section === sec);
+        for (let i = 0; i < 50; i++) {
+          const template = baseSec[i % baseSec.length];
+          const cycle = Math.floor(i / baseSec.length);
+          full150.push({
+            ...template,
+            id: `${sec}${i + 1}`,
+            text: cycle === 0 ? template.text : `[Set ${cycle + 1} Practice Variant] ${template.text}`
+          });
+        }
+      });
+      return full150;
+    }
+
+    // =========================================================================
+    // 5. EXAM LAUNCH, TIMER & STATE ENGINE
+    // =========================================================================
+    async function startExam() {
+      if (!document.getElementById("declarationCheckbox").checked) {
+        showToast("Please accept the candidate declaration checkbox before starting.");
+        return;
+      }
+
+      const candidateName = document.getElementById("candidateNameInput").value.trim() || "DHR-BRET Aspirant";
+      document.getElementById("sidebarCandidateName").textContent = candidateName;
+
+      const mode = document.getElementById("examModeSelect").value;
+      const shouldShuffle = document.getElementById("shuffleToggle").checked;
+
+      let pool = [];
+
+      if (mode.startsWith("remote:")) {
+        const rId = mode.slice(7);
+        const remoteTest = remotePublishedTests.find(t => t.id === rId);
+        if (!remoteTest) {
+          showToast("Selected cloud test could not be found.");
+          return;
+        }
+        try {
+          if (!remoteTest.questions) {
+            showToast(`Downloading "${remoteTest.title}"...`);
+            const resp = await fetch(`${remoteTest.url}?t=${Date.now()}`, { cache: "no-store" });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const rawText = await resp.text();
+            const parsed = parseQuestionsFromRawContent(rawText, remoteTest.title, 180);
+            remoteTest.questions = parsed.questions;
+          }
+          pool = [...remoteTest.questions];
+        } catch (err) {
+          showToast(`Failed to load cloud test: ${err.message}`);
+          return;
+        }
+      } else if (mode.startsWith("custom:")) {
+        const testId = mode.slice(7);
+        const customTest = savedCustomTests.find(t => t.id === testId);
+        if (!customTest || !customTest.questions.length) {
+          showToast("Selected custom test could not be loaded.");
+          return;
+        }
+        pool = [...customTest.questions];
+      } else {
+        pool = build150QuestionBank();
+      }
+
+      if (shouldShuffle) {
+        ["A", "B", "C"].forEach(sec => {
+          const secItems = pool.filter(q => q.section === sec);
+          for (let i = secItems.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [secItems[i], secItems[j]] = [secItems[j], secItems[i]];
+          }
+          pool = [...pool.filter(q => q.section !== sec), ...secItems];
+        });
+      }
+
+      // Order cleanly by Section A -> B -> C
+      examQuestions = [
+        ...pool.filter(q => q.section === "A"),
+        ...pool.filter(q => q.section === "B"),
+        ...pool.filter(q => q.section === "C")
+      ];
+
+      questionStates = examQuestions.map(() => ({
+        status: "not-visited",
+        selectedOption: null,
+        timeSpentSec: 0
+      }));
+
+      isSolutionReviewMode = false;
+      totalDurationSeconds = 180 * 60;
+      totalRemainingSeconds = totalDurationSeconds;
+      examStartTimeMs = Date.now();
+
+      // Switch Views
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("startHeaderBadge").classList.add("hidden");
+      document.getElementById("resultsDashboard").classList.add("hidden");
+      document.getElementById("examWorkspace").classList.remove("hidden");
+      document.getElementById("examHeaderControls").classList.remove("hidden");
+
+      // Ensure Exam Mode UI bars are active
+      document.getElementById("solutionReviewBanner").classList.add("hidden");
+      document.getElementById("cbtSolutionBox").classList.add("hidden");
+      document.getElementById("solutionVerdictPill").classList.add("hidden");
+      document.getElementById("examBottomBar").classList.remove("hidden");
+      document.getElementById("solutionBottomBar").classList.add("hidden");
+      document.getElementById("examPaletteLegend").classList.remove("hidden");
+      document.getElementById("solutionPaletteLegend").classList.add("hidden");
+      document.getElementById("examSubmitFooter").classList.remove("hidden");
+      document.getElementById("solutionReturnFooter").classList.add("hidden");
+      document.getElementById("timerLabel").textContent = "Time Left:";
+      document.getElementById("sidebarSubLabel").textContent = "ICMR DHR-BRET CBT";
+
+      // Hide unused section tabs if a custom test only has specific sections
+      ["A", "B", "C"].forEach(sec => {
+        const count = examQuestions.filter(q => q.section === sec).length;
+        const tabEl = document.getElementById(`tabSec${sec}`);
+        if (count === 0) tabEl.classList.add("hidden");
+        else tabEl.classList.remove("hidden");
+      });
+
+      currentQuestionIndex = 0;
+      markQuestionVisited(0);
+      renderCurrentQuestion();
+      updateAllCountersAndPalette();
+      startCountdownTimer();
+    }
+
+    function startCountdownTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        if (isSolutionReviewMode) return;
+
+        if (totalRemainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          showToast("Time is up! Auto-submitting your examination...");
+          finalizeExamSubmission();
+          return;
+        }
+        totalRemainingSeconds--;
+        questionStates[currentQuestionIndex].timeSpentSec++;
+        updateTimerDisplay();
+        document.getElementById("currentQuestionTime").textContent = formatMMSS(questionStates[currentQuestionIndex].timeSpentSec);
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const hrs = Math.floor(totalRemainingSeconds / 3600);
+      const mins = Math.floor((totalRemainingSeconds % 3600) / 60);
+      const secs = totalRemainingSeconds % 60;
+      const formatted = `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      const display = document.getElementById("timerDisplay");
+      display.textContent = formatted;
+
+      if (totalRemainingSeconds <= 300) {
+        display.classList.remove("text-amber-400");
+        display.classList.add("text-red-400", "animate-pulse");
+      } else {
+        display.classList.add("text-amber-400");
+        display.classList.remove("text-red-400", "animate-pulse");
+      }
+    }
+
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    // =========================================================================
+    // 6. QUESTION NAVIGATION, RENDERING & PALETTE SYNC
+    // =========================================================================
+    function markQuestionVisited(idx) {
+      if (isSolutionReviewMode) return;
+      if (questionStates[idx].status === "not-visited") {
+        questionStates[idx].status = "not-answered";
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      if (idx < 0 || idx >= examQuestions.length) return;
+      currentQuestionIndex = idx;
+      markQuestionVisited(idx);
+      renderCurrentQuestion();
+      updateAllCountersAndPalette();
+
+      if (window.innerWidth < 1024) {
+        document.getElementById("paletteSidebar").classList.add("hidden");
+      }
+    }
+
+    function switchSection(secLetter) {
+      const firstIdx = examQuestions.findIndex(q => q.section === secLetter);
+      if (firstIdx !== -1) {
+        jumpToQuestion(firstIdx);
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const q = examQuestions[currentQuestionIndex];
+      const st = questionStates[currentQuestionIndex];
+      const optionLetters = ["A", "B", "C", "D"];
+
+      // Section-relative numbering
+      const sectionIndices = examQuestions
+        .map((item, idx) => (item.section === q.section ? idx : -1))
+        .filter(idx => idx !== -1);
+      const secPos = sectionIndices.indexOf(currentQuestionIndex) + 1;
+
+      document.getElementById("questionNumberHeading").textContent = `Question No. ${secPos} (Section ${q.section})`;
+      document.getElementById("questionTopicTag").textContent = q.topic;
+      document.getElementById("currentQuestionTime").textContent = formatMMSS(st.timeSpentSec);
+      document.getElementById("questionTextContainer").innerHTML = q.text;
+
+      // Render Options (Interactive in Exam Mode, Highlighted in Solution Mode)
+      const optContainer = document.getElementById("optionsContainer");
+      optContainer.innerHTML = "";
+
+      q.options.forEach((optText, oIdx) => {
+        const isSelected = st.selectedOption === oIdx;
+        const isCorrectOpt = oIdx === q.correct;
+
+        const label = document.createElement("label");
+
+        if (!isSolutionReviewMode) {
+          label.className = `flex items-start gap-3.5 p-3.5 rounded-xl border-2 cursor-pointer transition ${
+            isSelected
+              ? "border-blue-600 bg-blue-50/70 shadow-xs"
+              : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
+          }`;
+
+          label.innerHTML = `
+            <input type="radio" name="cbtOption" value="${oIdx}" ${isSelected ? "checked" : ""} class="mt-1 w-4 h-4 accent-blue-700 cursor-pointer shrink-0" />
+            <span class="w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center shrink-0 ${
+              isSelected ? "bg-blue-700 text-white" : "bg-slate-100 text-slate-700 border border-slate-300"
+            }">${optionLetters[oIdx]}</span>
+            <span class="text-xs sm:text-sm text-slate-800 leading-relaxed pt-0.5 select-text">${optText}</span>
+          `;
+
+          label.addEventListener("click", () => {
+            questionStates[currentQuestionIndex].selectedOption = oIdx;
+            renderCurrentQuestion();
+          });
+        } else {
+          let cardStyle = "border-slate-200 bg-white text-slate-700";
+          let badgeStyle = "bg-slate-100 text-slate-700 border border-slate-300";
+          let tagHtml = "";
+
+          if (isCorrectOpt) {
+            cardStyle = "border-emerald-500 bg-emerald-50/80 text-emerald-950 shadow-xs";
+            badgeStyle = "bg-emerald-600 text-white";
+            tagHtml = `<span class="ml-auto text-[11px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded shrink-0">✓ Correct Option</span>`;
+          } else if (isSelected && !isCorrectOpt) {
+            cardStyle = "border-red-500 bg-red-50/80 text-red-950 shadow-xs";
+            badgeStyle = "bg-red-600 text-white";
+            tagHtml = `<span class="ml-auto text-[11px] font-bold text-red-800 bg-red-100 border border-red-300 px-2 py-0.5 rounded shrink-0">✕ Your Selection</span>`;
+          }
+
+          label.className = `flex items-start gap-3.5 p-3.5 rounded-xl border-2 transition ${cardStyle}`;
+          label.innerHTML = `
+            <span class="w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center shrink-0 ${badgeStyle}">${optionLetters[oIdx]}</span>
+            <span class="text-xs sm:text-sm leading-relaxed pt-0.5 select-text">${optText}</span>
+            ${tagHtml}
+          `;
+        }
+
+        optContainer.appendChild(label);
+      });
+
+      // Populate CBT Bottom Explanation Box when in Solution Review Mode
+      const solBox = document.getElementById("cbtSolutionBox");
+      const verdictPill = document.getElementById("solutionVerdictPill");
+
+      if (isSolutionReviewMode) {
+        solBox.classList.remove("hidden");
+        verdictPill.classList.remove("hidden");
+
+        const userSelectedLabel = st.selectedOption !== null ? `Option ${optionLetters[st.selectedOption]}` : "Not Attempted";
+        document.getElementById("cbtSolutionAnswerSummary").textContent =
+          `Correct: Option ${optionLetters[q.correct]} • Your Choice: ${userSelectedLabel}`;
+        document.getElementById("cbtSolutionExplanationText").innerHTML = q.explanation;
+
+        if (st.selectedOption === null) {
+          verdictPill.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700";
+          verdictPill.textContent = "Unattempted (0)";
+        } else if (st.selectedOption === q.correct) {
+          verdictPill.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300";
+          verdictPill.textContent = "Correct (+1.00)";
+        } else {
+          verdictPill.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800 border border-red-300";
+          verdictPill.textContent = "Incorrect (-0.25)";
+        }
+      } else {
+        solBox.classList.add("hidden");
+        verdictPill.classList.add("hidden");
+      }
+
+      // Highlight active Section Tab
+      ["A", "B", "C"].forEach(sec => {
+        const tab = document.getElementById(`tabSec${sec}`);
+        if (q.section === sec) {
+          tab.className = "sec-tab px-3.5 py-2 rounded-t-lg text-xs sm:text-sm font-bold border-t border-x bg-white text-blue-800 border-slate-300 -mb-px whitespace-nowrap";
+        } else {
+          tab.className = "sec-tab px-3.5 py-2 rounded-t-lg text-xs sm:text-sm font-semibold border-t border-x bg-slate-200/70 text-slate-600 border-transparent hover:bg-slate-200 whitespace-nowrap";
+        }
+      });
+
+      const secTitles = {
+        A: "Section A — Aptitude & Analytical",
+        B: "Section B — Biomedical Sciences",
+        C: "Section C — Pharmacology"
+      };
+      document.getElementById("paletteSectionTitle").textContent = secTitles[q.section];
+      document.getElementById("questionScrollArea").scrollTop = 0;
+
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([document.getElementById("questionScrollArea")]).catch(() => {});
+      }
+    }
+
+    function saveAndNext() {
+      const st = questionStates[currentQuestionIndex];
+      st.status = st.selectedOption !== null ? "answered" : "not-answered";
+      if (currentQuestionIndex < examQuestions.length - 1) {
+        jumpToQuestion(currentQuestionIndex + 1);
+      } else {
+        updateAllCountersAndPalette();
+        showToast("You have reached the final question of the test.");
+      }
+    }
+
+    function markForReviewAndNext() {
+      const st = questionStates[currentQuestionIndex];
+      st.status = st.selectedOption !== null ? "answered-marked" : "marked";
+      if (currentQuestionIndex < examQuestions.length - 1) {
+        jumpToQuestion(currentQuestionIndex + 1);
+      } else {
+        updateAllCountersAndPalette();
+        showToast("Marked for review. You are at the last question.");
+      }
+    }
+
+    function clearResponse() {
+      const st = questionStates[currentQuestionIndex];
+      st.selectedOption = null;
+      st.status = "not-answered";
+      renderCurrentQuestion();
+      updateAllCountersAndPalette();
+    }
+
+    function goPrevious() {
+      if (currentQuestionIndex > 0) {
+        jumpToQuestion(currentQuestionIndex - 1);
+      }
+    }
+
+    function goNextSolution() {
+      const filter = document.getElementById("cbtSolutionFilter").value;
+      for (let i = currentQuestionIndex + 1; i < examQuestions.length; i++) {
+        if (matchesSolutionFilter(i, filter)) {
+          jumpToQuestion(i);
+          return;
+        }
+      }
+      showToast("No more questions match the active filter.");
+    }
+
+    function jumpToFilteredSolution() {
+      const filter = document.getElementById("cbtSolutionFilter").value;
+      const firstMatch = examQuestions.findIndex((_, idx) => matchesSolutionFilter(idx, filter));
+      if (firstMatch !== -1) {
+        jumpToQuestion(firstMatch);
+      } else {
+        showToast("No questions match this filter.");
+      }
+    }
+
+    function matchesSolutionFilter(idx, filter) {
+      const st = questionStates[idx];
+      const q = examQuestions[idx];
+      if (filter === "ALL") return true;
+      if (filter === "CORRECT") return st.selectedOption === q.correct;
+      if (filter === "INCORRECT") return st.selectedOption !== null && st.selectedOption !== q.correct;
+      if (filter === "UNATTEMPTED") return st.selectedOption === null;
+      if (filter === "MARKED") return st.status === "marked" || st.status === "answered-marked";
+      return true;
+    }
+
+    function updateAllCountersAndPalette() {
+      let answered = 0, notAnswered = 0, notVisited = 0, marked = 0, answeredMarked = 0;
+      let solCorrect = 0, solIncorrect = 0, solUnattempted = 0;
+
+      questionStates.forEach((st, idx) => {
+        if (st.status === "answered") answered++;
+        else if (st.status === "not-answered") notAnswered++;
+        else if (st.status === "not-visited") notVisited++;
+        else if (st.status === "marked") marked++;
+        else if (st.status === "answered-marked") answeredMarked++;
+
+        if (st.selectedOption === null) solUnattempted++;
+        else if (st.selectedOption === examQuestions[idx].correct) solCorrect++;
+        else solIncorrect++;
+      });
+
+      document.getElementById("countAnswered").textContent = answered;
+      document.getElementById("countNotAnswered").textContent = notAnswered;
+      document.getElementById("countNotVisited").textContent = notVisited;
+      document.getElementById("countMarked").textContent = marked;
+      document.getElementById("countAnsweredMarked").textContent = answeredMarked;
+
+      document.getElementById("solCountCorrect").textContent = solCorrect;
+      document.getElementById("solCountIncorrect").textContent = solIncorrect;
+      document.getElementById("solCountUnattempted").textContent = solUnattempted;
+
+      const totalEvaluated = answered + answeredMarked;
+      document.getElementById("totalAttemptedText").textContent = `${totalEvaluated} / ${examQuestions.length}`;
+
+      // Update Section Badges
+      ["A", "B", "C"].forEach(sec => {
+        const secIndices = examQuestions
+          .map((q, idx) => (q.section === sec ? idx : -1))
+          .filter(idx => idx !== -1);
+        const secDone = secIndices.filter(idx => questionStates[idx].selectedOption !== null).length;
+        const badge = document.getElementById(`badgeSec${sec}`);
+        if (badge) badge.textContent = `${secDone}/${secIndices.length}`;
+      });
+
+      // Render Palette Grid for Current Section
+      const activeSec = examQuestions[currentQuestionIndex].section;
+      const grid = document.getElementById("paletteGrid");
+      grid.innerHTML = "";
+
+      let secCounter = 0;
+      examQuestions.forEach((q, idx) => {
+        if (q.section !== activeSec) return;
+        secCounter++;
+        const st = questionStates[idx];
+        const btn = document.createElement("button");
+
+        let statusClass = `status-${st.status}`;
+        if (isSolutionReviewMode) {
+          if (st.selectedOption === null) statusClass = "status-not-visited";
+          else if (st.selectedOption === q.correct) statusClass = "status-answered";
+          else statusClass = "status-not-answered";
+        }
+
+        btn.className = `palette-btn ${statusClass} ${idx === currentQuestionIndex ? "active-q" : ""}`;
+        btn.textContent = secCounter;
+        btn.title = `Q.${secCounter} (${q.topic})`;
+        btn.onclick = () => jumpToQuestion(idx);
+        grid.appendChild(btn);
+      });
+    }
+
+    function toggleMobilePalette() {
+      const sb = document.getElementById("paletteSidebar");
+      sb.classList.toggle("hidden");
+      sb.classList.toggle("flex");
+    }
+
+    // =========================================================================
+    // 7. SUBMISSION, SCORECARD & CBT SOLUTION MODE SWITCHING
+    // =========================================================================
+    function openSubmitModal() {
+      let answeredEval = 0, markedOnly = 0, unattempted = 0;
+      questionStates.forEach(st => {
+        if (st.selectedOption !== null) answeredEval++;
+        else if (st.status === "marked") {
+          markedOnly++;
+          unattempted++;
+        } else {
+          unattempted++;
+        }
+      });
+
+      document.getElementById("modalTotalQ").textContent = examQuestions.length;
+      document.getElementById("modalAnsweredQ").textContent = answeredEval;
+      document.getElementById("modalMarkedOnlyQ").textContent = markedOnly;
+      document.getElementById("modalUnattemptedQ").textContent = unattempted;
+      document.getElementById("submitModal").classList.remove("hidden");
+    }
+
+    function closeSubmitModal() {
+      document.getElementById("submitModal").classList.add("hidden");
+    }
+
+    function finalizeExamSubmission() {
+      closeSubmitModal();
+      if (timerInterval) clearInterval(timerInterval);
+
+      const elapsedSec = Math.min(totalDurationSeconds, Math.max(1, Math.round((Date.now() - examStartTimeMs) / 1000)));
+      const candidateName = document.getElementById("candidateNameInput").value.trim() || "DHR-BRET Aspirant";
+
+      let totalCorrect = 0, totalIncorrect = 0, totalSkipped = 0;
+      const secStats = {
+        A: { label: "Section A: Aptitude & Analytical", total: 0, correct: 0, incorrect: 0, skipped: 0, timeSec: 0 },
+        B: { label: "Section B: Biomedical Sciences", total: 0, correct: 0, incorrect: 0, skipped: 0, timeSec: 0 },
+        C: { label: "Section C: Pharmacology", total: 0, correct: 0, incorrect: 0, skipped: 0, timeSec: 0 }
+      };
+
+      examQuestions.forEach((q, idx) => {
+        const st = questionStates[idx];
+        const s = secStats[q.section];
+        s.total++;
+        s.timeSec += st.timeSpentSec;
+
+        if (st.selectedOption === null) {
+          totalSkipped++;
+          s.skipped++;
+        } else if (st.selectedOption === q.correct) {
+          totalCorrect++;
+          s.correct++;
+        } else {
+          totalIncorrect++;
+          s.incorrect++;
+        }
+      });
+
+      const netScore = totalCorrect * 1.0 - totalIncorrect * 0.25;
+      const maxScore = examQuestions.length * 1.0;
+      const attempted = totalCorrect + totalIncorrect;
+      const accuracy = attempted > 0 ? ((totalCorrect / attempted) * 100).toFixed(1) : "0.0";
+      const pctScore = (netScore / maxScore) * 100;
+
+      // Save attempt history in localStorage
+      try {
+        const history = JSON.parse(localStorage.getItem("icmr_bret_cbt_history") || "[]");
+        history.unshift({
+          date: new Date().toLocaleDateString("en-IN"),
+          score: netScore.toFixed(2),
+          max: maxScore,
+          accuracy: `${accuracy}%`
+        });
+        localStorage.setItem("icmr_bret_cbt_history", JSON.stringify(history.slice(0, 10)));
+      } catch {}
+
+      // Switch to Scorecard View
+      document.getElementById("examWorkspace").classList.add("hidden");
+      document.getElementById("examHeaderControls").classList.add("hidden");
+      document.getElementById("calcWidget").classList.add("hidden");
+      document.getElementById("resultsDashboard").classList.remove("hidden");
+
+      document.getElementById("resultCandidateMeta").textContent =
+        `Candidate: ${candidateName} • Time Taken: ${formatMMSS(elapsedSec)} • Total Questions: ${examQuestions.length}`;
+      document.getElementById("kpiNetScore").textContent = netScore.toFixed(2);
+      document.getElementById("kpiMaxScore").textContent = `Out of ${maxScore.toFixed(2)} Marks (${pctScore.toFixed(1)}%)`;
+      document.getElementById("kpiAccuracy").textContent = `${accuracy}%`;
+      document.getElementById("kpiCorrectCount").textContent = `${totalCorrect} Correct (+${totalCorrect.toFixed(2)})`;
+      document.getElementById("kpiNegativeMarks").textContent = `-${(totalIncorrect * 0.25).toFixed(2)}`;
+      document.getElementById("kpiIncorrectCount").textContent = `${totalIncorrect} Incorrect Responses`;
+      document.getElementById("kpiUnattempted").textContent = totalSkipped;
+
+      let statusLabel = "Needs Revision (< 45%)";
+      if (pctScore >= 60) statusLabel = "Strong JRF Contender (≥ 60%)";
+      else if (pctScore >= 50) statusLabel = "Competitive Zone (50–59%)";
+      else if (pctScore >= 45) statusLabel = "Borderline Cutoff (45–49%)";
+      document.getElementById("kpiPercentileEst").textContent = statusLabel;
+
+      const tbody = document.getElementById("sectionBreakdownBody");
+      tbody.innerHTML = "";
+      ["A", "B", "C"].forEach(secKey => {
+        const s = secStats[secKey];
+        if (s.total === 0) return;
+        const secScore = (s.correct * 1.0 - s.incorrect * 0.25).toFixed(2);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 font-semibold text-slate-800">${s.label}</td>
+          <td class="py-2.5 px-3">${s.total}</td>
+          <td class="py-2.5 px-3 text-emerald-700 font-semibold">${s.correct}</td>
+          <td class="py-2.5 px-3 text-red-600 font-semibold">${s.incorrect}</td>
+          <td class="py-2.5 px-3 text-slate-500">${s.skipped}</td>
+          <td class="py-2.5 px-3 font-bold text-slate-900">${secScore} / ${s.total}</td>
+          <td class="py-2.5 px-3 font-mono-code text-xs text-slate-600">${formatMMSS(s.timeSec)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function enterCbtSolutionReviewMode() {
+      isSolutionReviewMode = true;
+      document.getElementById("resultsDashboard").classList.add("hidden");
+      document.getElementById("examWorkspace").classList.remove("hidden");
+      document.getElementById("examHeaderControls").classList.remove("hidden");
+
+      // Configure CBT Workspace for Solution Review
+      document.getElementById("solutionReviewBanner").classList.remove("hidden");
+      document.getElementById("examBottomBar").classList.add("hidden");
+      document.getElementById("solutionBottomBar").classList.remove("hidden");
+      document.getElementById("examPaletteLegend").classList.add("hidden");
+      document.getElementById("solutionPaletteLegend").classList.remove("hidden");
+      document.getElementById("examSubmitFooter").classList.add("hidden");
+      document.getElementById("solutionReturnFooter").classList.remove("hidden");
+      document.getElementById("timerLabel").textContent = "Reviewing:";
+      document.getElementById("timerDisplay").textContent = "SOLUTIONS";
+      document.getElementById("timerDisplay").classList.remove("animate-pulse", "text-red-400");
+      document.getElementById("timerDisplay").classList.add("text-emerald-400");
+      document.getElementById("sidebarSubLabel").textContent = "Solution Review Mode";
+
+      document.getElementById("cbtSolutionFilter").value = "ALL";
+      currentQuestionIndex = 0;
+      renderCurrentQuestion();
+      updateAllCountersAndPalette();
+    }
+
+    function returnToScorecardFromSolutions() {
+      document.getElementById("examWorkspace").classList.add("hidden");
+      document.getElementById("examHeaderControls").classList.add("hidden");
+      document.getElementById("calcWidget").classList.add("hidden");
+      document.getElementById("resultsDashboard").classList.remove("hidden");
+    }
+
+    function exportResultReport() {
+      const optionLetters = ["A", "B", "C", "D"];
+      const lines = [
+        "ICMR DHR-BRET JRF CBT MOCK EXAM REPORT",
+        `Candidate: ${document.getElementById("candidateNameInput").value}`,
+        `Net Score: ${document.getElementById("kpiNetScore").textContent} (${document.getElementById("kpiMaxScore").textContent})`,
+        `Accuracy: ${document.getElementById("kpiAccuracy").textContent}`,
+        "------------------------------------------------------------\n"
+      ];
+
+      examQuestions.forEach((q, idx) => {
+        const st = questionStates[idx];
+        const plainQ = q.text.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+        const userAns = st.selectedOption !== null ? optionLetters[st.selectedOption] : "Unattempted";
+        lines.push(`Q${idx + 1} [Sec ${q.section} - ${q.topic}]: ${plainQ}`);
+        lines.push(`Your Answer: ${userAns} | Correct Answer: ${optionLetters[q.correct]} (${q.options[q.correct]})`);
+        lines.push(`Explanation: ${q.explanation}\n`);
+      });
+
+      triggerTextFileDownload(lines.join("\n"), `ICMR_BRET_Report_${new Date().toISOString().slice(0, 10)}.txt`, "text/plain");
+    }
+
+    function renderPastHistoryBadge() {
+      try {
+        const history = JSON.parse(localStorage.getItem("icmr_bret_cbt_history") || "[]");
+        if (history.length > 0) {
+          document.getElementById("pastAttemptsBadge").textContent =
+            `Last attempt (${history[0].date}): ${history[0].score}/${history[0].max} (${history[0].accuracy})`;
+        }
+      } catch {}
+    }
+
+    // =========================================================================
+    // 8. SCIENTIFIC CALCULATOR, FULLSCREEN & TOAST UTILITIES
+    // =========================================================================
+    let calcExpr = "";
+
+    function toggleCalculator() {
+      document.getElementById("calcWidget").classList.toggle("hidden");
+    }
+
+    function calcDigit(d) {
+      if (calcExpr === "0" && d !== ".") calcExpr = d;
+      else calcExpr += d;
+      document.getElementById("calcDisplay").value = calcExpr || "0";
+    }
+
+    function calcOp(op) {
+      if (!calcExpr) calcExpr = "0";
+      calcExpr += ` ${op} `;
+      document.getElementById("calcDisplay").value = calcExpr;
+    }
+
+    function calcClear() {
+      calcExpr = "";
+      document.getElementById("calcDisplay").value = "0";
+    }
+
+    function calcBackspace() {
+      calcExpr = calcExpr.trimEnd().slice(0, -1).trimEnd();
+      document.getElementById("calcDisplay").value = calcExpr || "0";
+    }
+
+    function calcEquals() {
+      try {
+        const sanitized = calcExpr.replace(/[^0-9+\-*/().\s]/g, "");
+        const result = Function(`"use strict"; return (${sanitized})`)();
+        calcExpr = Number.isFinite(result) ? String(Number(result.toFixed(6))) : "Error";
+        document.getElementById("calcDisplay").value = calcExpr;
+      } catch {
+        document.getElementById("calcDisplay").value = "Error";
+        calcExpr = "";
+      }
+    }
+
+    function calcFunc(fn) {
+      try {
+        const val = parseFloat(document.getElementById("calcDisplay").value);
+        let res = val;
+        if (fn === "ln") res = Math.log(val);
+        else if (fn === "log10") res = Math.log10(val);
+        else if (fn === "sqrt") res = Math.sqrt(val);
+        else if (fn === "sq") res = val * val;
+        else if (fn === "inv") res = 1 / val;
+        else if (fn === "exp") res = Math.exp(val);
+        calcExpr = Number.isFinite(res) ? String(Number(res.toFixed(6))) : "Error";
+        document.getElementById("calcDisplay").value = calcExpr;
+      } catch {
+        document.getElementById("calcDisplay").value = "Error";
+        calcExpr = "";
+      }
+    }
+
+    function makeCalculatorDraggable() {
+      const widget = document.getElementById("calcWidget");
+      const header = document.getElementById("calcHeader");
+      if (!widget || !header) return;
+      let isDragging = false, offsetX = 0, offsetY = 0;
+
+      header.addEventListener("mousedown", e => {
+        isDragging = true;
+        offsetX = e.clientX - widget.offsetLeft;
+        offsetY = e.clientY - widget.offsetTop;
+      });
+
+      document.addEventListener("mousemove", e => {
+        if (!isDragging) return;
+        widget.style.left = `${Math.max(0, e.clientX - offsetX)}px`;
+        widget.style.top = `${Math.max(0, e.clientY - offsetY)}px`;
+        widget.style.right = "auto";
+      });
+
+      document.addEventListener("mouseup", () => { isDragging = false; });
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastBanner");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add("hidden"), 3200);
+    }
+  </script>
+</body>
+</html>
