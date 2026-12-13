@@ -1,0 +1,10 @@
+{
+       "tests": [
+         {
+           "id": "mock_02",
+           "title": "ICMR Full Mock Test 2 (150 Qs)",
+           "date": "14 Dec 2026",
+           "url": "./tests/mock_02.json"
+         }
+       ]
+     }
