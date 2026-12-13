@@ -1,10 +1,10 @@
 {
-"tests": [
+"tests": \[
 {
 "id": "mock_01",
 "title": "ICMR DHR-BRET Full Mock Test 01 (150 Qs)",
 "date": "13 Dec 2026",
 "url": "./tests/mock_01.json"
 }
-]
+\]
 }
