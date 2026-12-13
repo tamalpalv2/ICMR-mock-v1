@@ -1,0 +1,193 @@
+<<<
+const SAVED_TESTS_STORAGE_KEY = "icmr_bret_saved_custom_tests_v1";
+let savedCustomTests = []; // Array of { id, title, durationMinutes, createdAt, questions }
+let examQuestions = []; // Active session questions
+let questionStates = []; // Per-question state: { status, selectedOption, timeSpentSec }
+===
+const REMOTE_MANIFEST_URL = "./manifest.json"; // Automatically fetches published tests when hosted on GitHub Pages
+const SAVED_TESTS_STORAGE_KEY = "icmr_bret_saved_custom_tests_v1";
+let remotePublishedTests = []; // Array of { id, title, date, url, questions: null | [...] }
+let savedCustomTests = []; // Array of { id, title, durationMinutes, createdAt, questions }
+let examQuestions = []; // Active session questions
+let questionStates = []; // Per-question state: { status, selectedOption, timeSpentSec }
+>>>
+<<<
+window.addEventListener("DOMContentLoaded", () => {
+  loadSavedCustomTests();
+  renderSavedTestsDropdown();
+  renderPastHistoryBadge();
+  makeCalculatorDraggable();
+});
+===
+window.addEventListener("DOMContentLoaded", async () => {
+  loadSavedCustomTests();
+  renderSavedTestsDropdown();
+  renderPastHistoryBadge();
+  makeCalculatorDraggable();
+  await fetchRemoteManifestTests();
+});
+
+async function fetchRemoteManifestTests() {
+  try {
+    // Cache-bust manifest.json so students always see newly added daily tests immediately
+    const cacheBustedUrl = `${REMOTE_MANIFEST_URL}?t=${Date.now()}`;
+    const res = await fetch(cacheBustedUrl, { cache: "no-store" });
+    if (!res.ok) return;
+    const manifest = await res.json();
+    if (!manifest || !Array.isArray(manifest.tests)) return;
+
+    remotePublishedTests = manifest.tests.map((t, idx) => ({
+      id: String(t.id || `remote_${idx + 1}`),
+      title: String(t.title || `Daily Mock Test #${idx + 1}`),
+      date: t.date ? String(t.date) : "",
+      url: String(t.url),
+      questions: null
+    }));
+
+    if (remotePublishedTests.length > 0) {
+      const currentVal = document.getElementById("examModeSelect").value;
+      renderSavedTestsDropdown(currentVal.startsWith("custom:") ? currentVal.slice(7) : null);
+      // Automatically select the newest published remote test if user hasn't picked a custom local file
+      if (!currentVal.startsWith("custom:")) {
+        document.getElementById("examModeSelect").value = `remote:${remotePublishedTests[0].id}`;
+        updateModePreview();
+      }
+      showToast(`Synced ${remotePublishedTests.length} live mock test(s) from repository!`);
+    }
+  } catch {
+    // Silently fall back to built-in & localStorage tests when opened locally via file://
+  }
+}
+>>>
+<<<
+function renderSavedTestsDropdown(selectIdToActivate = null) {
+  const group = document.getElementById("savedCustomTestsGroup");
+  const summaryEl = document.getElementById("savedTestsSummary");
+  group.innerHTML = "";
+===
+function renderSavedTestsDropdown(selectIdToActivate = null) {
+  const selectEl = document.getElementById("examModeSelect");
+  let remoteGroup = document.getElementById("remotePublishedTestsGroup");
+  if (!remoteGroup) {
+    remoteGroup = document.createElement("optgroup");
+    remoteGroup.id = "remotePublishedTestsGroup";
+    remoteGroup.label = "Live Cloud Mock Tests (Auto-Updated)";
+    selectEl.insertBefore(remoteGroup, selectEl.firstChild);
+  }
+  remoteGroup.innerHTML = "";
+
+  if (remotePublishedTests.length === 0) {
+    remoteGroup.classList.add("hidden");
+  } else {
+    remoteGroup.classList.remove("hidden");
+    remotePublishedTests.forEach(rt => {
+      const opt = document.createElement("option");
+      opt.value = `remote:${rt.id}`;
+      opt.textContent = rt.date ? `${rt.title} [${rt.date}]` : rt.title;
+      remoteGroup.appendChild(opt);
+    });
+  }
+
+  const group = document.getElementById("savedCustomTestsGroup");
+  const summaryEl = document.getElementById("savedTestsSummary");
+  group.innerHTML = "";
+>>>
+<<<
+function updateModePreview() {
+  const mode = document.getElementById("examModeSelect").value;
+  const desc = document.getElementById("modeDescription");
+  const delBtn = document.getElementById("deleteCustomTestBtn");
+
+  if (mode.startsWith("custom:")) {
+===
+function updateModePreview() {
+  const mode = document.getElementById("examModeSelect").value;
+  const desc = document.getElementById("modeDescription");
+  const delBtn = document.getElementById("deleteCustomTestBtn");
+
+  if (mode.startsWith("remote:")) {
+    const rId = mode.slice(7);
+    const found = remotePublishedTests.find(t => t.id === rId);
+    delBtn.classList.add("hidden");
+    if (found) {
+      desc.textContent = `Cloud-hosted full ICMR DHR-BRET paper "${found.title}"${found.date ? ` (Published: ${found.date})` : ""} • 180 mins.`;
+    }
+    return;
+  }
+
+  if (mode.startsWith("custom:")) {
+>>>
+<<<
+function startExam() {
+  if (!document.getElementById("declarationCheckbox").checked) {
+    showToast("Please accept the candidate declaration checkbox before starting.");
+    return;
+  }
+
+  const candidateName = document.getElementById("candidateNameInput").value.trim() || "DHR-BRET Aspirant";
+  document.getElementById("sidebarCandidateName").textContent = candidateName;
+
+  const mode = document.getElementById("examModeSelect").value;
+  const shouldShuffle = document.getElementById("shuffleToggle").checked;
+
+  let pool = [];
+
+  if (mode.startsWith("custom:")) {
+    const testId = mode.slice(7);
+    const customTest = savedCustomTests.find(t => t.id === testId);
+    if (!customTest || !customTest.questions.length) {
+      showToast("Selected custom test could not be loaded.");
+      return;
+    }
+    pool = [...customTest.questions];
+  } else {
+    pool = build150QuestionBank();
+  }
+===
+async function startExam() {
+  if (!document.getElementById("declarationCheckbox").checked) {
+    showToast("Please accept the candidate declaration checkbox before starting.");
+    return;
+  }
+
+  const candidateName = document.getElementById("candidateNameInput").value.trim() || "DHR-BRET Aspirant";
+  document.getElementById("sidebarCandidateName").textContent = candidateName;
+
+  const mode = document.getElementById("examModeSelect").value;
+  const shouldShuffle = document.getElementById("shuffleToggle").checked;
+
+  let pool = [];
+
+  if (mode.startsWith("remote:")) {
+    const rId = mode.slice(7);
+    const remoteTest = remotePublishedTests.find(t => t.id === rId);
+    if (!remoteTest) {
+      showToast("Selected cloud test could not be found.");
+      return;
+    }
+    try {
+      if (!remoteTest.questions) {
+        showToast(`Downloading "${remoteTest.title}"...`);
+        const resp = await fetch(`${remoteTest.url}?t=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const rawText = await resp.text();
+        const parsed = parseQuestionsFromRawContent(rawText, remoteTest.title, 180);
+        remoteTest.questions = parsed.questions;
+      }
+      pool = [...remoteTest.questions];
+    } catch (err) {
+      showToast(`Failed to load cloud test: ${err.message}`);
+      return;
+    }
+  } else if (mode.startsWith("custom:")) {
+    const testId = mode.slice(7);
+    const customTest = savedCustomTests.find(t => t.id === testId);
+    if (!customTest || !customTest.questions.length) {
+      showToast("Selected custom test could not be loaded.");
+      return;
+    }
+    pool = [...customTest.questions];
+  } else {
+    pool = build150QuestionBank();
+  }
+>>>
